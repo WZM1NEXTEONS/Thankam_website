@@ -115,6 +115,7 @@ export default function HeroMeshGradient() {
       {webGpuReady && (
         <ShaderErrorBoundary>
           <ShaderFill
+            key={isMobile ? 'mobile' : 'desktop'}
             className="absolute inset-0 size-full"
             shader={{
               setup: setupMeshGradient,
