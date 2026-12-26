@@ -6,7 +6,7 @@ import {
   manifest as manifestMeshGradient,
 } from '../../lib/custom-effects/CodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355';
 
-const SHADER_PARAMS = {
+const DESKTOP_SHADER_PARAMS = {
   p02: { x: 0, y: 67, color: { r: 0.9823716878890991, g: 0.9823716878890991, b: 0.9823716878890991, a: 1 } },
   p01: { x: 0, y: 33, color: { r: 0.33920660614967346, g: 0.5599665641784668, b: 0.7868587970733643, a: 1 } },
   p21: { x: 67.16203308105469, y: 40.479671478271484, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
@@ -24,6 +24,18 @@ const SHADER_PARAMS = {
   p10: { x: 33, y: 0, color: { r: 0, g: 0.1448134183883667, b: 0.2916664779186249, a: 1 } },
   p11: { x: 30.568988800048828, y: 38.56744384765625, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
   p31: { x: 100, y: 33, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
+};
+
+const MOBILE_SHADER_PARAMS = {
+  ...DESKTOP_SHADER_PARAMS,
+  p02: { x: 0, y: 79.45480346679688, color: { r: 0.9823716878890991, g: 0.9823716878890991, b: 0.9823716878890991, a: 1 } },
+  p01: { x: 0, y: 55.07897186279297, color: { r: 0.33920660614967346, g: 0.5599665641784668, b: 0.7868587970733643, a: 1 } },
+  p11: { x: 27.453126907348633, y: 55.55126953125, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
+  p21: { x: 62.66134262084961, y: 56.14253234863281, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
+  p31: { x: 100, y: 55.64509963989258, color: { r: 0.33725491166114807, g: 0.5607843399047852, b: 0.7882353067398071, a: 1 } },
+  p12: { x: 25.037240982055664, y: 78.69996643066406, color: { r: 1, g: 1, b: 1, a: 1 } },
+  p22: { x: 64.92276000976562, y: 79.83222198486328, color: { r: 1, g: 1, b: 1, a: 1 } },
+  p32: { x: 100, y: 80.20964050292969, color: { r: 1, g: 1, b: 1, a: 1 } },
 };
 
 class ShaderErrorBoundary extends Component<
@@ -49,9 +61,16 @@ class ShaderErrorBoundary extends Component<
 
 export default function HeroMeshGradient() {
   const [webGpuReady, setWebGpuReady] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     let active = true;
+
+    const mq = window.matchMedia('(max-width: 767px)');
+    const syncViewport = () => setIsMobile(mq.matches);
+    syncViewport();
+    mq.addEventListener('change', syncViewport);
+
     const gpu = (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
     if (typeof navigator !== 'undefined' && gpu) {
       gpu
@@ -67,8 +86,22 @@ export default function HeroMeshGradient() {
     }
     return () => {
       active = false;
+      mq.removeEventListener('change', syncViewport);
     };
   }, []);
+
+  const fallbackGradient = isMobile
+    ? [
+        'radial-gradient(65% 44% at 96% 4%, var(--color-mesh-blue) 0%, rgba(33, 104, 176, 0) 70%)',
+        'radial-gradient(58% 36% at 100% 100%, var(--color-mesh-sky) 0%, rgba(223, 247, 255, 0) 70%)',
+        'linear-gradient(180deg, var(--color-mesh-navy) 0%, #0f4780 28%, var(--color-mesh-blue-light) 56%, #f8fafc 80%, var(--color-neutral-white) 100%)',
+      ].join(', ')
+    : [
+        'radial-gradient(58% 42% at 96% 4%, var(--color-mesh-blue) 0%, rgba(33, 104, 176, 0) 70%)',
+        'radial-gradient(52% 40% at 100% 100%, var(--color-mesh-sky) 0%, rgba(223, 247, 255, 0) 70%)',
+        'radial-gradient(60% 34% at 50% 40%, var(--color-mesh-blue-light) 0%, rgba(86, 143, 201, 0) 72%)',
+        'linear-gradient(180deg, var(--color-mesh-navy) 0%, #0f4780 18%, var(--color-mesh-blue-light) 38%, #f8fafc 67%, var(--color-neutral-white) 100%)',
+      ].join(', ');
 
   return (
     <div
@@ -76,12 +109,7 @@ export default function HeroMeshGradient() {
       className="pointer-events-none absolute inset-0 z-0 size-full overflow-hidden"
       style={{
         backgroundColor: 'var(--color-neutral-white)',
-        backgroundImage: [
-          'radial-gradient(58% 42% at 96% 4%, var(--color-mesh-blue) 0%, rgba(33, 104, 176, 0) 70%)',
-          'radial-gradient(52% 40% at 100% 100%, var(--color-mesh-sky) 0%, rgba(223, 247, 255, 0) 70%)',
-          'radial-gradient(60% 34% at 50% 40%, var(--color-mesh-blue-light) 0%, rgba(86, 143, 201, 0) 72%)',
-          'linear-gradient(180deg, var(--color-mesh-navy) 0%, #0f4780 18%, var(--color-mesh-blue-light) 38%, #f8fafc 67%, var(--color-neutral-white) 100%)',
-        ].join(', '),
+        backgroundImage: fallbackGradient,
       }}
     >
       {webGpuReady && (
@@ -91,7 +119,7 @@ export default function HeroMeshGradient() {
             shader={{
               setup: setupMeshGradient,
               render: renderMeshGradient,
-              params: SHADER_PARAMS,
+              params: isMobile ? MOBILE_SHADER_PARAMS : DESKTOP_SHADER_PARAMS,
               manifest: manifestMeshGradient,
             }}
           />
