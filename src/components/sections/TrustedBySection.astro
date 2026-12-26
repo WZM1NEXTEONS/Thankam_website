@@ -92,51 +92,15 @@ const logos: LogoItem[] = [
   <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-start px-5 py-[24px] sm:px-8 lg:px-[40px]">
     <div
       data-node-id="632:6233"
-      data-trusted-carousel
-      data-paused="false"
       class="trusted-carousel flex w-full shrink-0 flex-col items-center gap-[20px]"
     >
-      <!-- Static Heading Row + Subtle Pause/Resume Control -->
-      <div class="relative flex w-full items-center justify-center">
-        <p
-          data-node-id="632:6234"
-          class="w-full break-words px-8 text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-text-secondary)]"
-        >
-          Trusted by leading names in the jewellery industry.
-        </p>
-
-        <button
-          type="button"
-          data-trusted-toggle
-          aria-pressed="false"
-          aria-label="Pause brand logos carousel"
-          title="Pause brand logos"
-          class="trusted-toggle absolute right-0 top-1/2 flex size-[24px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-muted)] opacity-60 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bg-brand)]"
-        >
-          <svg
-            data-icon-pause
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect x="2.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
-            <rect x="7.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
-          </svg>
-          <svg
-            data-icon-play
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            fill="none"
-            aria-hidden="true"
-            class="hidden"
-          >
-            <path d="M3 2.25L9.75 6L3 9.75V2.25Z" fill="currentColor" />
-          </svg>
-        </button>
-      </div>
+      <!-- Static Heading -->
+      <p
+        data-node-id="632:6234"
+        class="w-full break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-text-secondary)]"
+      >
+        Trusted by leading names in the jewellery industry.
+      </p>
 
       <!-- Masked Seamless Infinite Logo Viewport -->
       <div
@@ -264,13 +228,11 @@ const logos: LogoItem[] = [
     }
   }
 
-  .trusted-marquee-viewport:focus-within .trusted-marquee-track,
-  .trusted-carousel[data-paused='true'] .trusted-marquee-track {
+  .trusted-marquee-viewport:focus-within .trusted-marquee-track {
     animation-play-state: paused;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .trusted-toggle,
     .trusted-marquee-duplicate {
       display: none;
     }
@@ -302,34 +264,3 @@ const logos: LogoItem[] = [
     }
   }
 </style>
-
-<script>
-  const initTrustedCarousels = () => {
-    const carousels = document.querySelectorAll<HTMLElement>('[data-trusted-carousel]');
-
-    carousels.forEach((carousel) => {
-      if (carousel.dataset.initialized === 'true') return;
-      carousel.dataset.initialized = 'true';
-
-      const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-trusted-toggle]');
-      const pauseIcon = carousel.querySelector<SVGElement>('[data-icon-pause]');
-      const playIcon = carousel.querySelector<SVGElement>('[data-icon-play]');
-      if (!toggleBtn) return;
-
-      toggleBtn.addEventListener('click', () => {
-        const nextPaused = carousel.dataset.paused !== 'true';
-        carousel.dataset.paused = nextPaused ? 'true' : 'false';
-        toggleBtn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
-        toggleBtn.setAttribute(
-          'aria-label',
-          nextPaused ? 'Resume brand logos carousel' : 'Pause brand logos carousel',
-        );
-        toggleBtn.setAttribute('title', nextPaused ? 'Resume brand logos' : 'Pause brand logos');
-        pauseIcon?.classList.toggle('hidden', nextPaused);
-        playIcon?.classList.toggle('hidden', !nextPaused);
-      });
-    });
-  };
-
-  initTrustedCarousels();
-</script>

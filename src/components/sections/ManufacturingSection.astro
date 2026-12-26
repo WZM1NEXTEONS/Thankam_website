@@ -159,7 +159,6 @@ const stars: StarParticle[] = [
   data-animate-state="idle"
   data-in-viewport="false"
   data-pipeline-active="false"
-  data-motion-paused="false"
   class="mfg-section relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
 >
   <!-- Layer 0: Atmospheric Starfield, Shooting Stars & Soft MacBook Glow -->
@@ -190,24 +189,6 @@ const stars: StarParticle[] = [
   </div>
 
   <div class="relative mx-auto w-full max-w-[var(--container-max)] px-5 py-10 sm:px-8 xl:min-h-[1345px] xl:px-0 xl:py-0">
-    <!-- Subtle Pause / Resume Decorative Motion Control -->
-    <button
-      type="button"
-      data-mfg-toggle
-      aria-pressed="false"
-      aria-label="Pause background motion"
-      title="Pause decorative motion"
-      class="mfg-motion-toggle absolute right-5 top-8 z-20 flex size-[28px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#272727]/80 text-white/60 transition-colors duration-150 hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-bright)] sm:right-8 xl:right-[44px] xl:top-[36px]"
-    >
-      <svg data-mfg-pause-icon width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <rect x="2.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
-        <rect x="7.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
-      </svg>
-      <svg data-mfg-play-icon width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" class="hidden">
-        <path d="M3 2.25L9.75 6L3 9.75V2.25Z" fill="currentColor" />
-      </svg>
-    </button>
-
     <!-- Desktop Exact MacBook Showcase (20px entrance + clamped scroll depth) -->
     <div
       data-node-id="632:6348"
@@ -564,8 +545,8 @@ const stars: StarParticle[] = [
     animation: mfg-shoot-2 14.2s linear 7.5s infinite;
   }
 
-  .mfg-section[data-in-viewport='true'][data-motion-paused='false'] .mfg-star,
-  .mfg-section[data-in-viewport='true'][data-motion-paused='false'] .mfg-shooting-star {
+  .mfg-section[data-in-viewport='true'] .mfg-star,
+  .mfg-section[data-in-viewport='true'] .mfg-shooting-star {
     animation-play-state: running;
   }
 
@@ -746,9 +727,9 @@ const stars: StarParticle[] = [
   .mfg-line-signal--3 { animation: mfg-signal-3 7s linear infinite paused; }
   .mfg-line-signal--4 { animation: mfg-signal-4 7s linear infinite paused; }
 
-  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-stage-icon,
-  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-stage-glow,
-  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-line-signal {
+  .mfg-section[data-pipeline-active='true'] .mfg-stage-icon,
+  .mfg-section[data-pipeline-active='true'] .mfg-stage-glow,
+  .mfg-section[data-pipeline-active='true'] .mfg-line-signal {
     animation-play-state: running;
   }
 
@@ -806,7 +787,6 @@ const stars: StarParticle[] = [
      Reduced Motion Support
      ======================================================================== */
   @media (prefers-reduced-motion: reduce) {
-    .mfg-motion-toggle,
     .mfg-shooting-star,
     .mfg-line-signal {
       display: none;
@@ -838,29 +818,9 @@ const stars: StarParticle[] = [
       section.dataset.initialized = 'true';
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const toggleBtn = section.querySelector<HTMLButtonElement>('[data-mfg-toggle]');
-      const pauseIcon = section.querySelector<SVGElement>('[data-mfg-pause-icon]');
-      const playIcon = section.querySelector<SVGElement>('[data-mfg-play-icon]');
       const pipelineEl = section.querySelector<HTMLElement>('[data-mfg-pipeline]');
       const parallaxEl = section.querySelector<HTMLElement>('[data-mfg-parallax]');
       const spotlightCards = section.querySelectorAll<HTMLElement>('[data-spotlight-card]');
-
-      // Pause / resume continuous decorative motion
-      toggleBtn?.addEventListener('click', () => {
-        const nextPaused = section.dataset.motionPaused !== 'true';
-        section.dataset.motionPaused = nextPaused ? 'true' : 'false';
-        toggleBtn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
-        toggleBtn.setAttribute(
-          'aria-label',
-          nextPaused ? 'Resume background motion' : 'Pause background motion',
-        );
-        toggleBtn.setAttribute(
-          'title',
-          nextPaused ? 'Resume decorative motion' : 'Pause decorative motion',
-        );
-        pauseIcon?.classList.toggle('hidden', nextPaused);
-        playIcon?.classList.toggle('hidden', !nextPaused);
-      });
 
       // Cursor-following spotlight on feature cards (fine pointer only)
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -919,8 +879,7 @@ const stars: StarParticle[] = [
           rafPending = false;
           if (
             window.innerWidth < 1280 ||
-            section.dataset.inViewport !== 'true' ||
-            section.dataset.motionPaused === 'true'
+            section.dataset.inViewport !== 'true'
           ) {
             return;
           }
