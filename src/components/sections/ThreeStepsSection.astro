@@ -1,0 +1,130 @@
+---
+interface StartStep {
+  nodeId: string;
+  title: string;
+  description: string;
+  descClass?: string;
+  imgSrc: string;
+  imgAlt: string;
+  imgWrapperClass: string;
+  imgClass: string;
+}
+
+const startSteps: StartStep[] = [
+  {
+    nodeId: '632:6623',
+    title: '1. Book a demo',
+    description: 'Tell us about your business.',
+    descClass: 'xl:max-w-[144px]',
+    imgSrc: '/assets/images/step-phone.png',
+    imgAlt: 'Telephone handset icon',
+    imgWrapperClass: 'h-[43px] w-[36.196px]',
+    imgClass: 'left-[-28.01%] top-[-13.44%] h-[129.68%] w-[154.05%]',
+  },
+  {
+    nodeId: '632:6676',
+    title: '2. Discuss your needs',
+    description: 'We go through how you take orders and make jewellery today.',
+    imgSrc: '/assets/images/step-discuss.png',
+    imgAlt: 'Discussion icon',
+    imgWrapperClass: 'h-[47px] w-[47.78px]',
+    imgClass: 'left-[-17.95%] top-[-22.46%] h-[138.72%] w-[136.45%]',
+  },
+  {
+    nodeId: '632:6681',
+    title: '3. Get started',
+    description: 'Agree on setup and next steps.',
+    descClass: 'xl:max-w-[156px]',
+    imgSrc: '/assets/images/step-rocket.png',
+    imgAlt: 'Rocket launch icon',
+    imgWrapperClass: 'h-[60px] w-[31.655px]',
+    imgClass: 'left-[-69.63%] top-[-16.55%] h-[130.49%] w-[247.34%]',
+  },
+];
+---
+
+<section
+  id="book-demo"
+  data-node-id="632:6616"
+  class="w-full bg-[var(--color-surface-muted)]"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-start px-5 py-[44px] sm:px-8 xl:px-[52px]">
+    <div
+      data-node-id="632:6618"
+      class="flex w-full shrink-0 flex-col items-start justify-between gap-10 xl:flex-row xl:items-stretch xl:gap-8"
+    >
+      <!-- Left Column: Eyebrow + Heading -->
+      <div
+        data-node-id="632:6619"
+        class="flex min-w-px flex-1 flex-col items-start justify-center gap-[12px]"
+      >
+        <div
+          data-node-id="674:2909"
+          class="flex h-[36px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-neutral-white)] px-[20px]"
+        >
+          <p
+            data-node-id="674:2910"
+            class="whitespace-nowrap font-sans text-[14px] font-semibold leading-[20px] tracking-[-0.006em] text-[var(--color-brand-accent)]"
+          >
+            Lets start
+          </p>
+        </div>
+
+        <div
+          data-node-id="632:6621"
+          class="flex w-full shrink-0 flex-col items-start"
+        >
+          <h2
+            data-node-id="632:6622"
+            class="max-w-[368px] break-words bg-clip-text font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[368px] xl:text-[52px] xl:leading-[68px]"
+            style="background-image: linear-gradient(92.35474332317624deg, rgb(0, 0, 0) 0.74847%, rgb(23, 109, 181) 99.527%);"
+          >
+            Three steps to get started
+          </h2>
+        </div>
+      </div>
+
+      <!-- Right Column: 3 Elevated White Cards -->
+      <div
+        data-node-id="632:6680"
+        class="flex w-full shrink-0 items-stretch xl:w-[824px]"
+      >
+        <div class="grid w-full grid-cols-1 gap-[16px] md:grid-cols-3 xl:flex xl:h-full xl:items-stretch">
+          {
+            startSteps.map((step) => (
+              <article
+                data-node-id={step.nodeId}
+                class="flex min-h-[172px] min-w-px flex-1 flex-col items-start justify-end gap-[10px] rounded-[var(--radius-card)] bg-[var(--color-neutral-white)] px-[20px] py-[16px] drop-shadow-[23px_64px_9.5px_#00000000,15px_41px_9px_#00000003,8px_23px_7.5px_#0000000d,4px_10px_5.5px_#00000017,1px_3px_3px_#0000001a] xl:py-[12px]"
+              >
+                <div class:list={['relative shrink-0', step.imgWrapperClass]}>
+                  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                    <img
+                      src={step.imgSrc}
+                      alt={step.imgAlt}
+                      loading="lazy"
+                      class:list={['absolute max-w-none', step.imgClass]}
+                    />
+                  </div>
+                </div>
+
+                <div class="flex w-full shrink-0 flex-col items-start gap-[12px]">
+                  <h3 class="font-ui text-[20px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-text-primary)]">
+                    {step.title}
+                  </h3>
+                  <p
+                    class:list={[
+                      'w-full break-words font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-text-muted)]',
+                      step.descClass,
+                    ]}
+                  >
+                    {step.description}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,247 @@
+---
+interface ChecklistItem {
+  nodeId: string;
+  title: string;
+  description: string;
+}
+
+interface OnboardingStep {
+  nodeId: string;
+  step: string;
+  title: string;
+  description: string;
+}
+
+const checklist: ChecklistItem[] = [
+  {
+    nodeId: '632:5959',
+    title: 'Review & verify orders',
+    description: 'Check customer requirements before sending work to production.',
+  },
+  {
+    nodeId: '632:5966',
+    title: 'Assign work to employees',
+    description: 'Send work to the appropriate production team.',
+  },
+  {
+    nodeId: '632:5973',
+    title: 'Track production progress',
+    description: 'See current stages and completed work.',
+  },
+  {
+    nodeId: '632:5980',
+    title: 'Monitor delays and losses',
+    description: 'Identify where production needs attention.',
+  },
+];
+
+const onboardingSteps: OnboardingStep[] = [
+  {
+    nodeId: '632:5992',
+    step: 'Step 1',
+    title: 'Request a demo',
+    description: 'Share a few details about your business.',
+  },
+  {
+    nodeId: '632:5997',
+    step: 'Step 2',
+    title: 'Discuss your requirements',
+    description: 'Explore Thankam with our team.',
+  },
+  {
+    nodeId: '632:6002',
+    step: 'Step 3',
+    title: 'Get started',
+    description: 'Agree on the next steps for your business.',
+  },
+];
+---
+
+<section
+  id="how-it-works"
+  data-node-id="632:5945"
+  class="relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
+>
+  <div class="relative mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center gap-[44px] px-5 pb-[28px] pt-[32px] sm:px-8 xl:px-[44px]">
+    <!-- Top-Left Ambient Glow -->
+    <div
+      aria-hidden="true"
+      data-node-id="653:3418"
+      class="pointer-events-none absolute left-[-113.28px] top-[-264.62px] z-0 flex h-[711.018px] w-[699.953px] items-center justify-center"
+    >
+      <div class="flex-none" style="transform: rotate(-36.08deg);">
+        <div class="relative h-[530.19px] w-[479.737px]">
+          <div class="absolute inset-[-72.31%_-79.92%]">
+            <img
+              src="/assets/vectors/getting-started-glow-top.svg"
+              alt=""
+              class="block size-full max-w-none"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upper Block: 2-Column Split + Heading -->
+    <div
+      data-node-id="632:5946"
+      class="relative z-10 flex w-full shrink-0 flex-col items-center gap-[20px]"
+    >
+      <!-- 2-Column Feature Row -->
+      <div
+        data-node-id="632:5952"
+        class="flex w-full shrink-0 flex-col items-start"
+      >
+        <div
+          data-node-id="632:5953"
+          class="flex w-full shrink-0 flex-col items-stretch gap-[16px] lg:flex-row xl:h-[404.5px] xl:items-center"
+        >
+          <!-- Left Checklist Card -->
+          <div
+            data-node-id="632:5954"
+            class="relative flex-1 overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-6 backdrop-blur-[6px] xl:h-full xl:p-0"
+          >
+            <div
+              data-node-id="632:5956"
+              class="flex flex-col items-start gap-[32px] xl:absolute xl:left-[23px] xl:top-[61.5px] xl:w-[475px]"
+            >
+              <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+                From order verification to completed work.
+              </h3>
+
+              <ul
+                data-node-id="632:5958"
+                class="flex w-full shrink-0 flex-col items-start gap-[16px] xl:w-[460px]"
+              >
+                {
+                  checklist.map((item) => (
+                    <li
+                      data-node-id={item.nodeId}
+                      class="flex w-full shrink-0 items-start gap-[12px]"
+                    >
+                      <span class="relative size-[24px] shrink-0">
+                        <img
+                          src="/assets/icons/mfg-verified.svg"
+                          alt=""
+                          aria-hidden="true"
+                          class="absolute inset-0 block size-full max-w-none"
+                        />
+                      </span>
+                      <div class="flex min-w-0 flex-1 flex-col items-start gap-[8px] font-ui leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)] xl:w-[424px] xl:flex-none">
+                        <p class="w-full text-[16px] font-semibold">{item.title}</p>
+                        <p class="w-full text-[14px] font-medium text-white/85">{item.description}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Angled MacBook Card -->
+          <div
+            data-node-id="632:5987"
+            class="relative min-h-[300px] flex-1 overflow-hidden rounded-[var(--radius-md)] sm:min-h-[360px] xl:h-full"
+          >
+            <div
+              aria-hidden="true"
+              data-node-id="632:5988"
+              class="pointer-events-none absolute left-[334px] top-[114px] size-[380px]"
+            >
+              <div class="absolute inset-[-29.47%]">
+                <img
+                  src="/assets/vectors/getting-started-glow-card.svg"
+                  alt=""
+                  class="block size-full max-w-none"
+                />
+              </div>
+            </div>
+
+            <div
+              data-node-id="632:5989"
+              class="pointer-events-none absolute inset-0 xl:inset-auto xl:left-[25px] xl:top-[-65.5px] xl:h-[481px] xl:w-[650px]"
+            >
+              <div class="absolute inset-0 overflow-hidden">
+                <img
+                  src="/assets/images/getting-started-visual.png"
+                  alt="Thankam analytics dashboard on an angled MacBook Pro"
+                  loading="lazy"
+                  class="absolute left-[-28.7%] top-[-21.95%] h-[159.12%] w-[157.05%] max-w-none"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Heading Block -->
+      <div
+        data-node-id="632:5947"
+        class="flex w-full shrink-0 flex-col items-start"
+      >
+        <div
+          data-node-id="632:5949"
+          class="flex w-full shrink-0 flex-col items-start gap-[12px]"
+        >
+          <div
+            data-node-id="632:6610"
+            class="flex h-[36px] w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)]"
+          >
+            <p
+              data-node-id="632:6611"
+              class="whitespace-nowrap font-sans text-[14px] font-medium leading-[20px] tracking-[-0.006em] text-[var(--color-neutral-white)]"
+            >
+              Manufacturing Management
+            </p>
+          </div>
+
+          <h2
+            data-node-id="632:5950"
+            class="w-full break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:text-[60px] xl:leading-[76px]"
+          >
+            Getting started with Thankam is simple.
+          </h2>
+
+          <p
+            data-node-id="632:5951"
+            class="break-words font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
+          >
+            Review orders, assign work to the right employees and see exactly where each order stands.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Pipeline Sub-heading -->
+    <h3 class="relative z-10 text-center font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+      See how jewellery moves through production.
+    </h3>
+
+    <!-- 3 Onboarding Step Cards -->
+    <div
+      data-node-id="632:5991"
+      class="relative z-10 grid w-full shrink-0 grid-cols-1 gap-5 md:grid-cols-3 xl:flex xl:items-start xl:gap-[44px]"
+    >
+      {
+        onboardingSteps.map((item) => (
+          <article
+            data-node-id={item.nodeId}
+            class="flex min-w-px flex-1 flex-col items-start gap-[12px] overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-[16px] backdrop-blur-[6px]"
+          >
+            <p class="whitespace-nowrap font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+              {item.step}
+            </p>
+            <div class="flex w-full shrink-0 flex-col items-start gap-[8px]">
+              <h4 class="font-ui text-[20px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+                {item.title}
+              </h4>
+              <p class="w-full break-words font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-white/85">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

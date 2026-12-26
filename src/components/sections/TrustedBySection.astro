@@ -1,0 +1,335 @@
+---
+interface LogoItem {
+  nodeId: string;
+  src: string;
+  alt: string;
+  wrapperClass: string;
+  imgClass: string;
+  cropped?: boolean;
+}
+
+const logos: LogoItem[] = [
+  {
+    nodeId: '632:6237',
+    src: '/assets/logos/logo-1.png',
+    alt: 'Esthara Jewels',
+    wrapperClass: 'h-[18.188px] w-[54.563px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '632:6238',
+    src: '/assets/logos/logo-2.png',
+    alt: 'Haya Diamonds',
+    wrapperClass: 'h-[22px] w-[54.084px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '683:3509',
+    src: '/assets/logos/logo-6.png',
+    alt: 'Jewellery Industry Partner',
+    wrapperClass: 'h-[38px] w-[39.49px]',
+    imgClass: 'absolute left-[-15.09%] top-[-17.65%] h-[135.29%] w-[130.19%] max-w-none',
+    cropped: true,
+  },
+  {
+    nodeId: '683:3510',
+    src: '/assets/logos/logo-1.png',
+    alt: 'Esthara Jewels',
+    wrapperClass: 'h-[18.188px] w-[54.563px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '632:6245',
+    src: '/assets/logos/logo-5.png',
+    alt: 'Zalomi',
+    wrapperClass: 'h-[13.519px] w-[73px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '632:6246',
+    src: '/assets/logos/logo-6.png',
+    alt: 'Jewellery Industry Partner',
+    wrapperClass: 'h-[38px] w-[39.49px]',
+    imgClass: 'absolute left-[-15.09%] top-[-17.65%] h-[135.29%] w-[130.19%] max-w-none',
+    cropped: true,
+  },
+  {
+    nodeId: '632:6247',
+    src: '/assets/logos/logo-1.png',
+    alt: 'Esthara Jewels',
+    wrapperClass: 'h-[18.188px] w-[54.563px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '683:3514',
+    src: '/assets/logos/logo-7.png',
+    alt: 'Jewellery Brand Partner',
+    wrapperClass: 'size-[38px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '683:3522',
+    src: '/assets/logos/logo-8.png',
+    alt: 'PPM Jewellers',
+    wrapperClass: 'h-[38px] w-[50.667px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+  {
+    nodeId: '683:3528',
+    src: '/assets/logos/logo-9.png',
+    alt: 'Pure Gold Partner',
+    wrapperClass: 'size-[33px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-cover',
+  },
+];
+---
+
+<section
+  data-node-id="632:6232"
+  aria-label="Trusted jewellery industry partners"
+  class="w-full bg-[var(--color-neutral-white)]"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-start px-5 py-[24px] sm:px-8 lg:px-[40px]">
+    <div
+      data-node-id="632:6233"
+      data-trusted-carousel
+      data-paused="false"
+      class="trusted-carousel flex w-full shrink-0 flex-col items-center gap-[20px]"
+    >
+      <!-- Static Heading Row + Subtle Pause/Resume Control -->
+      <div class="relative flex w-full items-center justify-center">
+        <p
+          data-node-id="632:6234"
+          class="w-full break-words px-8 text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-text-secondary)]"
+        >
+          Trusted by leading names in the jewellery industry.
+        </p>
+
+        <button
+          type="button"
+          data-trusted-toggle
+          aria-pressed="false"
+          aria-label="Pause brand logos carousel"
+          title="Pause brand logos"
+          class="trusted-toggle absolute right-0 top-1/2 flex size-[24px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-muted)] opacity-60 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bg-brand)]"
+        >
+          <svg
+            data-icon-pause
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
+            <rect x="7.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
+          </svg>
+          <svg
+            data-icon-play
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            class="hidden"
+          >
+            <path d="M3 2.25L9.75 6L3 9.75V2.25Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Masked Seamless Infinite Logo Viewport -->
+      <div
+        data-node-id="632:6235"
+        class="trusted-marquee-viewport w-full overflow-hidden"
+      >
+        <div
+          data-node-id="632:6236"
+          class="trusted-marquee-track flex w-max items-center"
+        >
+          <!-- Primary Logo Group -->
+          <ul class="trusted-marquee-group flex shrink-0 items-center">
+            {
+              logos.map((logo) => (
+                <li class="shrink-0">
+                  <div
+                    data-node-id={logo.nodeId}
+                    tabindex="0"
+                    role="img"
+                    aria-label={logo.alt}
+                    class:list={[
+                      'relative shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-bg-brand)]',
+                      logo.wrapperClass,
+                    ]}
+                  >
+                    {logo.cropped ? (
+                      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                        <img src={logo.src} alt="" class={logo.imgClass} loading="lazy" />
+                      </div>
+                    ) : (
+                      <img
+                        src={logo.src}
+                        alt=""
+                        class:list={['pointer-events-none', logo.imgClass]}
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <!-- Duplicate Logo Group for Seamless Loop (hidden from assistive tech) -->
+          <ul class="trusted-marquee-group trusted-marquee-duplicate flex shrink-0 items-center" aria-hidden="true">
+            {
+              logos.map((logo) => (
+                <li class="shrink-0">
+                  <div class:list={['relative shrink-0', logo.wrapperClass]}>
+                    {logo.cropped ? (
+                      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                        <img src={logo.src} alt="" class={logo.imgClass} loading="lazy" />
+                      </div>
+                    ) : (
+                      <img
+                        src={logo.src}
+                        alt=""
+                        class:list={['pointer-events-none', logo.imgClass]}
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes trusted-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .trusted-marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 7%,
+      #000000 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 7%,
+      #000000 93%,
+      transparent 100%
+    );
+  }
+
+  /* ~40px/sec: mobile track (~1051px / 26s = 40.4px/s), desktop track (~1451px / 36s = 40.3px/s) */
+  .trusted-marquee-group {
+    gap: 56px;
+    padding-right: 56px;
+  }
+
+  .trusted-marquee-track {
+    animation: trusted-marquee 26s linear infinite;
+    will-change: transform;
+  }
+
+  @media (min-width: 1024px) {
+    .trusted-marquee-group {
+      gap: 96px;
+      padding-right: 96px;
+    }
+
+    .trusted-marquee-track {
+      animation-duration: 36s;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .trusted-marquee-viewport:hover .trusted-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  .trusted-marquee-viewport:focus-within .trusted-marquee-track,
+  .trusted-carousel[data-paused='true'] .trusted-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trusted-toggle,
+    .trusted-marquee-duplicate {
+      display: none;
+    }
+
+    .trusted-marquee-viewport {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .trusted-marquee-track {
+      animation: none;
+      width: 100%;
+    }
+
+    .trusted-marquee-group {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 32px;
+      padding-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+    .trusted-marquee-group {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
+    }
+  }
+</style>
+
+<script>
+  const initTrustedCarousels = () => {
+    const carousels = document.querySelectorAll<HTMLElement>('[data-trusted-carousel]');
+
+    carousels.forEach((carousel) => {
+      if (carousel.dataset.initialized === 'true') return;
+      carousel.dataset.initialized = 'true';
+
+      const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-trusted-toggle]');
+      const pauseIcon = carousel.querySelector<SVGElement>('[data-icon-pause]');
+      const playIcon = carousel.querySelector<SVGElement>('[data-icon-play]');
+      if (!toggleBtn) return;
+
+      toggleBtn.addEventListener('click', () => {
+        const nextPaused = carousel.dataset.paused !== 'true';
+        carousel.dataset.paused = nextPaused ? 'true' : 'false';
+        toggleBtn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
+        toggleBtn.setAttribute(
+          'aria-label',
+          nextPaused ? 'Resume brand logos carousel' : 'Pause brand logos carousel',
+        );
+        toggleBtn.setAttribute('title', nextPaused ? 'Resume brand logos' : 'Pause brand logos');
+        pauseIcon?.classList.toggle('hidden', nextPaused);
+        playIcon?.classList.toggle('hidden', !nextPaused);
+      });
+    });
+  };
+
+  initTrustedCarousels();
+</script>

@@ -1,0 +1,287 @@
+---
+interface WorkflowStep {
+  nodeId: string;
+  title: string;
+  description: string;
+  imgSrc: string;
+  imgAlt: string;
+  imgWrapperClass: string;
+  imgCropped?: boolean;
+  descClass?: string;
+}
+
+interface FeatureCard {
+  nodeId: string;
+  title: string;
+  description: string;
+  iconSrc: string;
+}
+
+const steps: WorkflowStep[] = [
+  {
+    nodeId: '632:6293',
+    title: 'Shop registers',
+    description: 'New shops sign up by submitting their business details.',
+    imgSrc: '/assets/images/b2b-step-register.png',
+    imgAlt: 'Shop registration computer illustration',
+    imgWrapperClass: 'h-[208px] w-[138.667px]',
+  },
+  {
+    nodeId: '632:6298',
+    title: 'You review',
+    description: "You review the shop's details and registration request.",
+    imgSrc: '/assets/images/b2b-step-review.png',
+    imgAlt: 'Application review scanner illustration',
+    imgWrapperClass: 'h-[208px] w-[162px]',
+  },
+  {
+    nodeId: '632:6303',
+    title: 'You approve',
+    description: 'Approve the shops you want to give access to.',
+    imgSrc: '/assets/images/b2b-step-approve.png',
+    imgAlt: 'Customer approval stamp illustration',
+    imgWrapperClass: 'h-[213px] w-[142px]',
+    descClass: 'xl:max-w-[275px]',
+  },
+  {
+    nodeId: '632:6308',
+    title: 'Browse & Order',
+    description: 'Approved shops log in, browse collections and place orders.',
+    imgSrc: '/assets/images/b2b-step-browse.png',
+    imgAlt: 'Jewellery catalogue and shopping basket illustration',
+    imgWrapperClass: 'h-[213.5px] w-[147.919px]',
+    imgCropped: true,
+  },
+];
+
+const featureCards: FeatureCard[] = [
+  {
+    nodeId: '632:6317',
+    title: 'Catalogue Orders',
+    description: 'Let customers browse your collections and order existing designs.',
+    iconSrc: '/assets/icons/b2b-catalogue.svg',
+  },
+  {
+    nodeId: '632:6327',
+    title: 'Custom Orders',
+    description: "Receive orders based on your customers' specific jewellery requirements.",
+    iconSrc: '/assets/icons/b2b-custom.svg',
+  },
+  {
+    nodeId: '632:6338',
+    title: 'Order Tracking',
+    description: 'Let customers track their orders from placement to delivery.',
+    iconSrc: '/assets/icons/b2b-tracking.svg',
+  },
+];
+---
+
+<section
+  id="ordering"
+  data-node-id="632:6278"
+  class="w-full bg-[var(--color-neutral-white)]"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center gap-[24px] px-5 py-[20px] sm:px-8 xl:px-[44px]">
+    <!-- Section Header -->
+    <div
+      data-node-id="632:6279"
+      class="flex w-full shrink-0 flex-col items-center"
+    >
+      <div
+        data-node-id="632:6280"
+        class="flex shrink-0 flex-col items-center gap-[10px]"
+      >
+        <!-- Pill Eyebrow -->
+        <div
+          data-node-id="632:6281"
+          class="flex h-[36px] w-[197px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-primary-50)]"
+        >
+          <p
+            data-node-id="632:6282"
+            class="whitespace-nowrap font-sans text-[14px] font-semibold leading-[20px] tracking-[-0.006em] text-[var(--color-brand-accent)]"
+          >
+            B2B Commerce
+          </p>
+        </div>
+
+        <!-- Heading & Subheading -->
+        <div
+          data-node-id="632:6283"
+          class="flex shrink-0 flex-col items-center gap-[12px] text-center"
+        >
+          <h2
+            data-node-id="632:6284"
+            class="max-w-[776px] break-words bg-clip-text font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[776px] xl:text-[52px] xl:leading-[68px]"
+            style="background-image: linear-gradient(94.9558383752337deg, rgb(0, 0, 0) 0.74847%, rgb(23, 109, 181) 99.527%);"
+          >
+            Your designs, seen only by shops you approve
+          </h2>
+          <p
+            data-node-id="632:6285"
+            class="max-w-[528px] break-words font-ui text-base font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)] sm:text-[20px] xl:w-[528px]"
+          >
+            Approved shops can order from your catalogue or ask for a custom piece, then track it until delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Stack: 4-Step Approval Flow + 3 Feature Cards -->
+    <div
+      data-node-id="632:6286"
+      class="flex w-full shrink-0 flex-col items-center gap-[16px]"
+    >
+      <!-- 4-Step Approval Workflow -->
+      <div
+        data-node-id="632:6287"
+        class="relative flex w-full shrink-0 flex-col items-start overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-neutral-white)] p-[16px]"
+      >
+        <div
+          data-node-id="632:6288"
+          class="relative flex w-full shrink-0 flex-col items-start gap-[40px]"
+        >
+          <!-- Sub-header -->
+          <div
+            data-node-id="632:6289"
+            class="flex w-full shrink-0 flex-col items-start gap-[9px]"
+          >
+            <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]">
+              Only approved shops can access your collections.
+            </h3>
+            <p
+              data-node-id="632:6291"
+              class="w-full break-words font-ui text-[16px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]"
+            >
+              Keep your jewellery designs private by choosing which shops can view your products and place orders.
+            </p>
+          </div>
+
+          <!-- 4 Steps Row -->
+          <div
+            data-node-id="632:6292"
+            class="grid w-full shrink-0 grid-cols-1 gap-8 sm:grid-cols-2 xl:flex xl:items-center xl:gap-[16px]"
+          >
+            {
+              steps.map((step) => (
+                <div
+                  data-node-id={step.nodeId}
+                  class="flex min-w-px flex-1 flex-col items-center gap-[12px]"
+                >
+                  <div class:list={['relative shrink-0', step.imgWrapperClass]}>
+                    {step.imgCropped ? (
+                      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                        <img
+                          src={step.imgSrc}
+                          alt={step.imgAlt}
+                          loading="lazy"
+                          class="absolute left-0 top-0 h-[103.92%] w-full max-w-none"
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={step.imgSrc}
+                        alt={step.imgAlt}
+                        loading="lazy"
+                        class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                      />
+                    )}
+                  </div>
+                  <div class="flex w-full shrink-0 flex-col items-start gap-[12px]">
+                    <h4 class="font-sans text-[20px] font-semibold leading-normal tracking-[-0.01em] text-[var(--color-bg-inverse)]">
+                      {step.title}
+                    </h4>
+                    <p
+                      class:list={[
+                        'w-full break-words font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]',
+                        step.descClass,
+                      ]}
+                    >
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Connecting Curved Arrows (Desktop Exact) -->
+          <div
+            aria-hidden="true"
+            data-node-id="632:6315"
+            class="pointer-events-none absolute left-[243px] top-[172.28px] hidden h-[29.34px] w-[150px] xl:block"
+          >
+            <div class="absolute inset-[-4.56%_-0.89%]">
+              <img
+                src="/assets/vectors/b2b-arrow-2.svg"
+                alt=""
+                class="block size-full max-w-none"
+              />
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            data-node-id="632:6313"
+            class="pointer-events-none absolute left-[596px] top-[172.28px] hidden h-[29.34px] w-[150px] xl:block"
+          >
+            <div class="absolute inset-[-4.56%_-0.89%]">
+              <img
+                src="/assets/vectors/b2b-arrow-1.svg"
+                alt=""
+                class="block size-full max-w-none"
+              />
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            data-node-id="632:6314"
+            class="pointer-events-none absolute left-[923px] top-[172.28px] hidden h-[29.34px] w-[150px] xl:block"
+          >
+            <div class="absolute inset-[-4.56%_-0.89%]">
+              <img
+                src="/assets/vectors/b2b-arrow-1.svg"
+                alt=""
+                class="block size-full max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Bottom Feature Cards -->
+      <div
+        data-node-id="632:6316"
+        class="grid w-full shrink-0 grid-cols-1 gap-[13px] md:grid-cols-3 xl:flex xl:w-auto xl:items-center"
+      >
+        {
+          featureCards.map((card) => (
+            <article
+              data-node-id={card.nodeId}
+              class="flex w-full shrink-0 flex-col items-start gap-[12px] overflow-hidden rounded-[var(--radius-md)] border border-solid border-[var(--color-border-glass)] bg-[var(--color-neutral-white)] px-[16px] py-[24px] xl:w-[424px]"
+            >
+              <div class="relative size-[52px] shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-bg-brand)]">
+                <div class="absolute left-[14px] top-[14px] size-[24px]">
+                  <img
+                    src={card.iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    class="absolute inset-0 block size-full max-w-none"
+                  />
+                </div>
+              </div>
+              <div class="flex w-full shrink-0 flex-col items-start gap-[9px]">
+                <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]">
+                  {card.title}
+                </h3>
+                <p class="w-full break-words font-ui text-[16px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]">
+                  {card.description}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

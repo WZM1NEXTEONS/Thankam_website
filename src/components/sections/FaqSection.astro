@@ -1,0 +1,319 @@
+---
+interface FaqItem {
+  id: string;
+  nodeId: string;
+  question: string;
+  answer: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    id: 'production-process',
+    nodeId: '628:5825',
+    question: 'Can I manage my entire jewellery production process?',
+    answer:
+      'Yes. You can verify orders, assign work to employees, track production stages and monitor delays and production losses.',
+  },
+  {
+    id: 'catalogue-access',
+    nodeId: '628:5824',
+    question: 'Can I control who accesses my jewellery catalogue?',
+    answer:
+      'Yes. Only shops you approve can access your jewellery collections and place orders. You have control over who gets access.',
+  },
+  {
+    id: 'custom-orders',
+    nodeId: '628:5826',
+    question: 'Can my customers place custom jewellery orders?',
+    answer:
+      'Yes. Customers can order from your existing collections or submit their own jewellery requirements and track their orders until delivery.',
+  },
+  {
+    id: 'employee-portals',
+    nodeId: '628:5819',
+    question: 'Can my employees use Thankam individually?',
+    answer:
+      'Yes. Employees have dedicated portals to view assigned work, update progress, complete tasks and manage attendance.',
+  },
+  {
+    id: 'sales-performance',
+    nodeId: '628:5814',
+    question: 'Can I track my sales and business performance?',
+    answer:
+      'Yes. Thankam provides dashboards and reports to monitor revenue, sales, orders, production and employee performance.',
+  },
+  {
+    id: 'web-and-mobile',
+    nodeId: '628:5821',
+    question: 'Is Thankam available on web and mobile?',
+    answer:
+      'Yes. Thankam offers both web and mobile applications to keep your customers, employees and management connected.',
+  },
+  {
+    id: 'getting-started',
+    nodeId: '628:5822',
+    question: 'How do I get started with Thankam?',
+    answer:
+      'Contact our team to discuss your business requirements and available pricing options.',
+  },
+];
+---
+
+<section
+  id="faq"
+  data-node-id="674:2969"
+  class="w-full bg-[var(--color-surface-muted)]"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-start px-5 py-[44px] sm:px-8 xl:px-[52px]">
+    <div
+      data-node-id="674:2970"
+      class="flex w-full shrink-0 flex-col items-start justify-between gap-10 lg:flex-row lg:items-start xl:min-h-[483px] xl:justify-start xl:gap-[327px]"
+    >
+      <!-- Left Column: Header + Still Have Questions Card -->
+      <div
+        data-node-id="674:2971"
+        class="flex w-full shrink-0 flex-col items-start justify-between gap-8 lg:max-w-[452px] xl:min-h-[483px] xl:w-[452px]"
+      >
+        <div
+          data-node-id="674:2972"
+          class="flex w-full shrink-0 flex-col items-start gap-[12px]"
+        >
+          <p
+            data-node-id="674:2973"
+            class="w-full font-ui text-[16px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]"
+          >
+            QUESTIONS &amp; ANSWERS
+          </p>
+          <div
+            data-node-id="674:2974"
+            class="flex w-full shrink-0 flex-col items-start"
+          >
+            <h2
+              data-node-id="674:2975"
+              class="w-full break-words font-serif text-4xl font-semibold leading-normal text-[#2a2a2a] sm:text-[48px]"
+            >
+              Frequently asked questions.
+            </h2>
+          </div>
+        </div>
+
+        <div
+          data-node-id="674:2976"
+          class="flex w-full max-w-[340px] shrink-0 flex-col items-start rounded-[12px] bg-[var(--color-neutral-white)] px-[20px] py-[12px] xl:w-[340px]"
+        >
+          <div
+            data-node-id="674:2977"
+            class="flex w-full shrink-0 flex-col items-start gap-[12px]"
+          >
+            <h3
+              data-node-id="674:2978"
+              class="w-full font-serif text-[20px] font-semibold leading-normal text-[#2a2a2a]"
+            >
+              Still have questions?
+            </h3>
+            <p
+              data-node-id="674:2979"
+              class="w-full break-words font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-text-muted)]"
+            >
+              Let's talk about your business and see how Guppy AI can work for you.
+            </p>
+            <a
+              href="#request-demo"
+              data-node-id="674:2980"
+              class="btn-press flex h-[40px] w-[225px] shrink-0 items-center justify-center rounded-[124px] bg-[var(--color-button-primary)] p-[10px] font-ui text-[16px] font-semibold leading-[1.5] tracking-[-0.02em] text-[var(--color-text-inverse)] whitespace-nowrap"
+            >
+              Talk to our team
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 7 Interactive Accordion Cards -->
+      <div
+        data-node-id="674:2982"
+        data-faq-accordion
+        class="flex w-full shrink-0 flex-col items-start gap-[12px] lg:flex-1 xl:w-[522px] xl:flex-none"
+      >
+        {
+          faqs.map((faq) => {
+            const triggerId = `faq-trigger-${faq.id}`;
+            const panelId = `faq-panel-${faq.id}`;
+            return (
+              <div
+                data-node-id={faq.nodeId}
+                data-faq-item
+                data-open="false"
+                class="faq-card w-full shrink-0 rounded-[12px] bg-[var(--color-neutral-white)]"
+              >
+                <button
+                  type="button"
+                  id={triggerId}
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  class="faq-trigger flex w-full cursor-pointer items-start gap-[12px] rounded-[12px] px-[20px] py-[16px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-button-primary)]"
+                >
+                  <span class="flex min-w-px flex-1 flex-col items-start">
+                    <span class="w-full break-words font-serif text-[16px] font-semibold leading-normal text-[var(--color-text-primary)]">
+                      {faq.question}
+                    </span>
+
+                    <span
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      aria-hidden="true"
+                      data-faq-panel
+                      class="faq-panel w-full"
+                    >
+                      <span class="faq-panel-inner block overflow-hidden">
+                        <span class="block pt-[12px] break-words font-ui text-[16px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-text-slate)]">
+                          {faq.answer}
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    class="faq-icon-badge flex size-[24px] shrink-0 items-center justify-center rounded-[32px]"
+                  >
+                    <svg
+                      class="faq-chevron size-[20px] shrink-0"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 7.50004C15 7.50004 11.3176 12.5 10 12.5C8.68233 12.5 5 7.5 5 7.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 280ms var(--ease-out),
+      opacity 220ms ease;
+  }
+
+  .faq-card[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-icon-badge {
+    background-color: #e3e3e3;
+    color: var(--color-button-primary);
+    transition:
+      background-color 240ms ease,
+      color 240ms ease;
+  }
+
+  .faq-card[data-open='true'] .faq-icon-badge {
+    background-color: var(--color-button-primary);
+    color: var(--color-neutral-white);
+  }
+
+  .faq-chevron {
+    transform: rotate(0deg);
+    transition: transform 260ms var(--ease-out);
+  }
+
+  .faq-card[data-open='true'] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel {
+      transition: opacity 180ms ease;
+    }
+
+    .faq-icon-badge {
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+
+    .faq-chevron {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const initFaqAccordions = () => {
+    const accordions = document.querySelectorAll<HTMLElement>('[data-faq-accordion]');
+
+    accordions.forEach((accordion) => {
+      if (accordion.dataset.initialized === 'true') return;
+      accordion.dataset.initialized = 'true';
+
+      const items = Array.from(accordion.querySelectorAll<HTMLElement>('[data-faq-item]'));
+      const triggers = items
+        .map((item) => item.querySelector<HTMLButtonElement>('[data-faq-trigger]'))
+        .filter((el): el is HTMLButtonElement => el !== null);
+
+      const setItemState = (item: HTMLElement, open: boolean) => {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+        const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+        item.dataset.open = open ? 'true' : 'false';
+        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (panel) panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      };
+
+      items.forEach((item, index) => {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.dataset.open === 'true';
+          items.forEach((other) => {
+            if (other !== item && other.dataset.open === 'true') {
+              setItemState(other, false);
+            }
+          });
+          setItemState(item, !isOpen);
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+          let targetIndex: number | null = null;
+          if (event.key === 'ArrowDown') {
+            targetIndex = (index + 1) % triggers.length;
+          } else if (event.key === 'ArrowUp') {
+            targetIndex = (index - 1 + triggers.length) % triggers.length;
+          } else if (event.key === 'Home') {
+            targetIndex = 0;
+          } else if (event.key === 'End') {
+            targetIndex = triggers.length - 1;
+          }
+
+          if (targetIndex !== null) {
+            event.preventDefault();
+            triggers[targetIndex]?.focus();
+          }
+        });
+      });
+    });
+  };
+
+  initFaqAccordions();
+</script>

@@ -1,0 +1,126 @@
+---
+interface FloatingBadge {
+  nodeId: string;
+  label: string;
+  desktopPosClass: string;
+}
+
+const badges: FloatingBadge[] = [
+  {
+    nodeId: '632:6466',
+    label: 'View and verify assigned work',
+    desktopPosClass: 'xl:left-[124px] xl:top-[37px] xl:w-[323px]',
+  },
+  {
+    nodeId: '632:6473',
+    label: 'Update work status and mark completion',
+    desktopPosClass: 'xl:left-[676px] xl:top-[85px]',
+  },
+  {
+    nodeId: '632:6480',
+    label: 'Monitor work progress from the admin platform',
+    desktopPosClass: 'xl:left-[68px] xl:top-[294px]',
+  },
+  {
+    nodeId: '632:6487',
+    label: 'Track employee attendance',
+    desktopPosClass: 'xl:left-[892px] xl:top-[294px]',
+  },
+];
+---
+
+<section
+  data-node-id="632:6435"
+  class="w-full bg-[var(--color-neutral-white)]"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center gap-[16px] px-5 py-[20px] sm:px-8 xl:px-[44px]">
+    <!-- Section Header -->
+    <div
+      data-node-id="632:6436"
+      class="flex w-full shrink-0 flex-col items-center"
+    >
+      <div
+        data-node-id="632:6437"
+        class="flex shrink-0 flex-col items-center gap-[10px]"
+      >
+        <div
+          data-node-id="632:6438"
+          class="flex h-[36px] w-[197px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-primary-50)]"
+        >
+          <p
+            data-node-id="632:6439"
+            class="whitespace-nowrap font-sans text-[14px] font-semibold leading-[20px] tracking-[-0.006em] text-[var(--color-brand-accent)]"
+          >
+            B2B Commerce
+          </p>
+        </div>
+
+        <div
+          data-node-id="632:6440"
+          class="flex shrink-0 flex-col items-center gap-[12px] text-center"
+        >
+          <h2
+            data-node-id="632:6441"
+            class="max-w-[630px] break-words bg-clip-text font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[630px] xl:text-[52px] xl:leading-[68px]"
+            style="background-image: linear-gradient(94.02684600779655deg, rgb(0, 0, 0) 0.74847%, rgb(23, 109, 181) 99.527%);"
+          >
+            Connect everyone in your jewellery business.
+          </h2>
+          <p
+            data-node-id="632:6442"
+            class="max-w-[528px] break-words font-ui text-base font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)] sm:text-[20px] xl:w-[528px]"
+          >
+            Give your team a dedicated way to manage their daily work and keep management informed
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Width Banner with Floating Glass Callouts -->
+    <div
+      data-node-id="632:6443"
+      class="relative w-full shrink-0 overflow-hidden rounded-[20px] xl:h-[404px] xl:w-[1352px]"
+    >
+      <div
+        data-node-id="632:6444"
+        class="relative min-h-[340px] w-full overflow-hidden rounded-[20px] xl:h-[404px]"
+      >
+        <img
+          src="/assets/images/team-connect-banner.png"
+          alt="Gold jewellery artisan working at a traditional workbench"
+          loading="lazy"
+          class="pointer-events-none absolute inset-0 size-full max-w-none rounded-[20px] object-cover"
+        />
+
+        <!-- Desktop Exact Floating Pills + Responsive Grid below xl -->
+        <div class="relative z-10 grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 xl:contents">
+          {
+            badges.map((badge) => (
+              <div
+                data-node-id={badge.nodeId}
+                class:list={[
+                  'flex items-center justify-start overflow-hidden rounded-[12px] border border-solid border-white/25 bg-[#ffffff1f] p-[12px] backdrop-blur-[8px] xl:absolute xl:justify-center',
+                  badge.desktopPosClass,
+                ]}
+              >
+                <div class="flex w-full shrink-0 items-center gap-[12px]">
+                  <span class="relative size-[24px] shrink-0">
+                    <img
+                      src="/assets/icons/team-verified.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="absolute inset-0 block size-full max-w-none"
+                    />
+                  </span>
+                  <p class="font-ui text-[15px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-100)] sm:text-[16px] xl:whitespace-nowrap">
+                    {badge.label}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

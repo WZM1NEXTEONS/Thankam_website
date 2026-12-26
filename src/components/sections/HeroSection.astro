@@ -1,0 +1,173 @@
+---
+import HeroMeshGradient from '@components/interactive/HeroMeshGradient';
+import Navbar from '@components/ui/Navbar.astro';
+---
+
+<section
+  data-node-id="632:6191"
+  class="relative w-full overflow-hidden xl:h-[1036px]"
+>
+  <!-- Full-bleed Mesh Gradient Shader with CSS fallback -->
+  <HeroMeshGradient client:load />
+
+  <!-- Desktop 1440 x 1036 exact stage + responsive mobile/tablet flow -->
+  <div class="relative mx-auto w-full max-w-[var(--container-max)] pt-[28px] xl:h-[1036px] xl:pt-0">
+    <!-- Floating Pill Navigation -->
+    <Navbar />
+
+    <!-- Decorative Glow Ellipse behind product mockups -->
+    <div
+      aria-hidden="true"
+      data-node-id="632:6193"
+      class="pointer-events-none absolute left-1/2 top-[536px] z-[1] h-[571px] w-[625px] -translate-x-1/2 xl:left-[260px] xl:translate-x-0"
+    >
+      <div class="absolute inset-[-25.22%_-23.04%]">
+        <img
+          src="/assets/vectors/hero-glow-ellipse.svg"
+          alt=""
+          class="block size-full max-w-none"
+        />
+      </div>
+    </div>
+
+    <!-- Desktop Exact Product Mockups (1440 x 1036 stage) -->
+    <!-- MacBook Pro Mockup -->
+    <div
+      data-node-id="653:3414"
+      class="hero-mockup-up pointer-events-none absolute left-[-238px] top-[465px] z-[2] hidden h-[817px] w-[1485.376px] xl:block"
+      style="--delay: 300ms; --duration: 680ms;"
+    >
+      <div class="absolute inset-0 overflow-hidden">
+        <img
+          src="/assets/images/macbook-mockup.png"
+          alt="Thankam web dashboard displaying jewellery orders and analytics"
+          class="absolute left-0 top-[-29.43%] h-[137.11%] w-[113.15%] max-w-none"
+        />
+      </div>
+    </div>
+
+    <!-- iPhone Mockup -->
+    <div
+      data-node-id="641:2906"
+      class="hero-mockup-up pointer-events-none absolute left-[951px] top-[529px] z-[3] hidden h-[407px] w-[204.333px] xl:block"
+      style="--delay: 380ms; --duration: 700ms;"
+    >
+      <div class="hero-iphone-float absolute inset-0 overflow-hidden">
+        <img
+          src="/assets/images/iphone-mockup.png"
+          alt="Thankam mobile app showing chain order tracking"
+          class="absolute left-[-129.44%] top-[-19.78%] h-[136.43%] w-[362.32%] max-w-none"
+        />
+      </div>
+    </div>
+
+    <!-- Decorative Curved Arrow pointing to Primary CTA (desktop exact) -->
+    <div
+      aria-hidden="true"
+      data-node-id="632:6192"
+      class="pointer-events-none absolute left-[359px] top-[404px] z-[4] hidden h-[146.405px] w-[130.297px] items-center justify-center xl:flex"
+    >
+      <div class="flex-none" style="transform: rotate(-71.31deg) scaleY(-1);">
+        <div class="relative h-[96.289px] w-[121.984px]">
+          <div class="absolute inset-[-1.04%_-0.82%]">
+            <img
+              src="/assets/vectors/hero-arrow.svg"
+              alt=""
+              class="hero-draw-ltr block size-full max-w-none"
+              style="--delay: 460ms; --duration: 540ms;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative Hand-drawn Underline under "one place." (desktop exact) -->
+    <div
+      aria-hidden="true"
+      data-node-id="632:6197"
+      class="pointer-events-none absolute left-[756px] top-[299px] z-10 hidden h-[28.297px] w-[302.431px] items-center justify-center xl:flex"
+    >
+      <div class="flex-none" style="transform: rotate(-1.78deg);">
+        <div class="relative h-[18.904px] w-[301.989px]">
+          <div class="absolute inset-[-3.74%_-0.23%]">
+            <img
+              src="/assets/vectors/headline-underline.svg"
+              alt=""
+              class="hero-draw-ltr block size-full max-w-none"
+              style="--delay: 320ms; --duration: 520ms;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Copy & CTAs -->
+    <div class="relative z-10 flex flex-col items-center px-4 pt-12 text-center sm:px-6 xl:contents">
+      <!-- Headline -->
+      <h1
+        data-node-id="632:6198"
+        class="break-words text-center font-sans text-4xl font-bold leading-[1.18] tracking-[var(--text-hero-tracking)] text-[var(--color-neutral-white)] sm:text-5xl md:text-6xl xl:absolute xl:left-[719.5px] xl:top-[136px] xl:z-10 xl:w-[1095px] xl:-translate-x-1/2 xl:text-[length:var(--text-hero-size)] xl:leading-[var(--text-hero-line-height)]"
+      >
+        <span class="hero-fade-up block" style="--delay: 80ms; --duration: 580ms;">
+          <span>Run your whole jewellery business in</span><span class="hidden xl:inline-block xl:w-[28px]" aria-hidden="true"></span><span class="inline xl:hidden">&nbsp;</span><span class="relative inline-block font-accent not-italic xl:static xl:inline">one place.<img src="/assets/vectors/headline-underline.svg" alt="" aria-hidden="true" class="hero-draw-ltr pointer-events-none mx-auto -mt-1 block h-auto w-[95%] -rotate-[1.78deg] xl:hidden" style="--delay: 320ms; --duration: 520ms;" /></span>
+        </span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p
+        data-node-id="632:6199"
+        class="mt-6 max-w-[561px] break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] xl:absolute xl:left-[719.5px] xl:top-[328px] xl:z-10 xl:mt-0 xl:w-[561px] xl:-translate-x-1/2"
+      >
+        <span class="hero-fade-up block" style="--delay: 180ms; --duration: 540ms;">
+          Thankam is software for gold jewellery businesses. Take shop orders, follow production, manage your staff and see your sales.
+        </span>
+      </p>
+
+      <!-- CTA Button Row -->
+      <div
+        data-node-id="632:6200"
+        class="hero-fade-up mt-8 flex w-full max-w-[429px] flex-col items-center gap-[16px] sm:flex-row xl:absolute xl:left-[505px] xl:top-[413px] xl:z-10 xl:mt-0 xl:w-[429px]"
+        style="--delay: 260ms; --duration: 520ms;"
+      >
+        <a
+          href="#book-demo"
+          data-node-id="632:6201"
+          class="hero-cta-primary btn-press flex h-[var(--button-height)] w-full flex-1 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-neutral-white)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-brand)] whitespace-nowrap"
+        >
+          Book a Demo
+        </a>
+        <a
+          href="#how-it-works"
+          data-node-id="632:6203"
+          class="hero-cta-secondary btn-press flex h-[var(--button-height)] w-full flex-1 items-center justify-center rounded-[var(--radius-pill)] border border-solid border-[var(--color-neutral-white)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] whitespace-nowrap"
+        >
+          See how it works
+        </a>
+      </div>
+    </div>
+
+    <!-- Responsive Product Mockups (< 1280px) -->
+    <div class="relative z-10 mx-auto mt-10 flex w-full max-w-5xl items-end justify-center gap-4 px-4 pb-8 xl:hidden">
+      <div
+        class="hero-mockup-up relative aspect-[1485/817] w-[78%] max-w-[680px] overflow-hidden"
+        style="--delay: 300ms; --duration: 640ms;"
+      >
+        <img
+          src="/assets/images/macbook-mockup.png"
+          alt="Thankam web dashboard displaying jewellery orders and analytics"
+          class="absolute left-0 top-[-29.43%] h-[137.11%] w-[113.15%] max-w-none"
+        />
+      </div>
+      <div
+        class="hero-mockup-up relative mb-2 aspect-[204/407] w-[22%] max-w-[165px] shrink-0 overflow-hidden"
+        style="--delay: 380ms; --duration: 660ms;"
+      >
+        <img
+          src="/assets/images/iphone-mockup.png"
+          alt="Thankam mobile app showing chain order tracking"
+          class="absolute left-[-129.44%] top-[-19.78%] h-[136.43%] w-[362.32%] max-w-none"
+        />
+      </div>
+    </div>
+  </div>
+</section>

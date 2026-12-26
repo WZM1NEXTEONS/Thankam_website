@@ -1,0 +1,129 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+  capitalize?: boolean;
+}
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const navItems: NavItem[] = [
+  { label: 'Who it’s for', href: '#who-its-for', capitalize: true },
+  { label: 'ordering', href: '#ordering', capitalize: true },
+  { label: 'Manufacturing', href: '#manufacturing', capitalize: true },
+  { label: 'Employees', href: '#employees', capitalize: false },
+  { label: 'Analytics', href: '#analytics', capitalize: true },
+];
+---
+
+<header
+  data-node-id="632:6205"
+  class:list={[
+    'nav-enter nav-glass z-20 flex h-[var(--nav-height)] items-center justify-between rounded-[var(--radius-pill)] py-[4px] pl-[24px] pr-[4px] backdrop-blur-[16px]',
+    'mx-auto w-[calc(100%-2rem)] max-w-[867px] xl:absolute xl:left-1/2 xl:top-[28px] xl:mx-0 xl:w-[867px]',
+    className,
+  ]}
+>
+  <!-- Brand Logo -->
+  <a
+    href="/"
+    aria-label="Thankam Home"
+    class="flex shrink-0 items-center gap-[4px]"
+    data-node-id="637:6799"
+  >
+    <span class="relative size-[22px] shrink-0 overflow-clip" data-node-id="637:6800">
+      <span class="absolute inset-[13.64%_14.53%_13.64%_13.64%]" data-node-id="637:6801">
+        <img
+          src="/assets/icons/thankam-logo-mark.svg"
+          alt=""
+          class="absolute inset-0 block size-full max-w-none"
+        />
+      </span>
+    </span>
+    <span class="relative h-[13.632px] w-[81.125px] shrink-0" data-node-id="637:6807">
+      <img
+        src="/assets/icons/thankam-wordmark.svg"
+        alt="Thankam"
+        class="absolute inset-0 block size-full max-w-none"
+      />
+    </span>
+  </a>
+
+  <!-- Centered Navigation Links -->
+  <nav
+    aria-label="Primary"
+    class="hidden min-w-0 flex-1 items-center justify-center px-4 md:flex"
+    data-node-id="632:6217"
+  >
+    <ul
+      class="flex shrink-0 items-center gap-[18px] font-ui text-[length:var(--text-nav-size)] font-medium leading-normal tracking-[var(--text-nav-tracking)] text-[var(--color-divider)] whitespace-nowrap lg:gap-[22px]"
+      data-node-id="632:6218"
+    >
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'nav-link',
+                item.capitalize && 'capitalize',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <!-- Concentric Pill CTA -->
+  <a
+    href="#request-demo"
+    data-node-id="632:6225"
+    class="nav-cta btn-press flex h-[var(--button-height)] shrink-0 items-center justify-center gap-[12px] rounded-[var(--radius-full)] bg-[var(--color-surface-glass-strong)] py-[8px] pl-[18px] pr-[8px] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+  >
+    <span
+      data-node-id="632:6226"
+      class="whitespace-nowrap font-ui text-[length:var(--text-nav-size)] font-semibold leading-normal tracking-[var(--text-nav-tracking)] text-[var(--color-neutral-white)]"
+    >
+      Book a demo
+    </span>
+    <span
+      data-node-id="632:6227"
+      class="flex size-[36px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-neutral-white)] p-[6px]"
+    >
+      <span class="nav-cta-arrow relative size-[24px] shrink-0" data-node-id="632:6228">
+        <img
+          src="/assets/icons/arrow-up-right.svg"
+          alt=""
+          class="absolute inset-0 block size-full max-w-none"
+        />
+      </span>
+    </span>
+  </a>
+</header>
+
+<style>
+  .nav-glass {
+    background:
+      radial-gradient(24% 110% at 3% 50%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(22% 110% at 97% 50%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%),
+      rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  @media (min-width: 1280px) {
+    .nav-glass {
+      left: 50%;
+      margin-left: -433.5px;
+    }
+  }
+</style>
