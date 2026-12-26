@@ -5,6 +5,15 @@ interface FooterLinkGroup {
   links: { label: string; href: string }[];
 }
 
+interface HorizonStar {
+  left: string;
+  top: string;
+  blue?: boolean;
+  dur: string;
+  delay: string;
+  desktopOnly?: boolean;
+}
+
 const linkGroups: FooterLinkGroup[] = [
   {
     nodeId: '650:3325',
@@ -39,20 +48,52 @@ const linkGroups: FooterLinkGroup[] = [
     ],
   },
 ];
+
+const horizonStars: HorizonStar[] = [
+  { left: '4%', top: '18%', dur: '5.8s', delay: '0.4s' },
+  { left: '9%', top: '54%', blue: true, dur: '6.6s', delay: '1.9s', desktopOnly: true },
+  { left: '16%', top: '78%', dur: '7.1s', delay: '2.8s' },
+  { left: '25%', top: '12%', blue: true, dur: '5.4s', delay: '1.1s', desktopOnly: true },
+  { left: '34%', top: '86%', dur: '6.2s', delay: '3.2s', desktopOnly: true },
+  { left: '74%', top: '14%', blue: true, dur: '6.8s', delay: '0.8s', desktopOnly: true },
+  { left: '84%', top: '62%', dur: '5.9s', delay: '2.4s' },
+  { left: '91%', top: '24%', blue: true, dur: '7.2s', delay: '1.5s', desktopOnly: true },
+  { left: '95%', top: '74%', dur: '6.3s', delay: '0.6s' },
+  { left: '88%', top: '88%', blue: true, dur: '5.6s', delay: '3.0s', desktopOnly: true },
+];
 ---
 
 <footer
   data-node-id="650:3288"
-  class="relative w-full overflow-hidden bg-[var(--color-surface-footer)]"
+  data-footer-horizon
+  data-horizon-state="idle"
+  data-in-viewport="false"
+  class="footer-horizon relative w-full overflow-hidden bg-[var(--color-surface-footer)]"
 >
+  <!-- Barely visible perimeter stars in the dark sky -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    {
+      horizonStars.map((star) => (
+        <span
+          class:list={[
+            'footer-star absolute size-[1.5px] rounded-full',
+            star.blue ? 'bg-[#7cc4fa]' : 'bg-white',
+            star.desktopOnly && 'hidden md:block',
+          ]}
+          style={`left:${star.left};top:${star.top};--fstar-dur:${star.dur};--fstar-delay:${star.delay};`}
+        />
+      ))
+    }
+  </div>
+
   <div class="relative mx-auto w-full max-w-[var(--container-max)] px-5 pb-28 pt-10 sm:px-8 xl:h-[440px] xl:px-0 xl:py-0">
-    <!-- Layered Atmospheric Bottom Glows -->
+    <!-- Layer 1: Cool Blue Atmospheric Horizon Glow -->
     <div
       aria-hidden="true"
       data-node-id="650:3289"
-      class="pointer-events-none absolute left-[120.66px] top-[159px] z-0 h-[645.5px] w-[1225.5px]"
+      class="footer-glow-1 pointer-events-none absolute left-[120.66px] top-[159px] z-0 h-[645.5px] w-[1225.5px]"
     >
-      <div class="absolute inset-[-81.95%_-43.17%]">
+      <div class="footer-glow-1-breath absolute inset-[-81.95%_-43.17%]">
         <img
           src="/assets/vectors/footer-glow-1.svg"
           alt=""
@@ -61,12 +102,13 @@ const linkGroups: FooterLinkGroup[] = [
       </div>
     </div>
 
+    <!-- Layer 2: Inner Misty Horizon Light -->
     <div
       aria-hidden="true"
       data-node-id="650:3290"
-      class="pointer-events-none absolute left-[316px] top-[235px] z-0 h-[323px] w-[754px]"
+      class="footer-glow-2 pointer-events-none absolute left-[316px] top-[235px] z-0 h-[323px] w-[754px]"
     >
-      <div class="absolute inset-[-53.87%_-23.08%]">
+      <div class="footer-glow-2-breath absolute inset-[-53.87%_-23.08%]">
         <img
           src="/assets/vectors/footer-glow-2.svg"
           alt=""
@@ -75,12 +117,13 @@ const linkGroups: FooterLinkGroup[] = [
       </div>
     </div>
 
+    <!-- Layer 3: Warm Red-Coral Sunrise Core -->
     <div
       aria-hidden="true"
       data-node-id="650:3291"
-      class="pointer-events-none absolute left-[540px] top-[397px] z-0 h-[312px] w-[341px]"
+      class="footer-glow-3 pointer-events-none absolute left-[540px] top-[397px] z-0 h-[312px] w-[341px]"
     >
-      <div class="absolute inset-[-46.15%_-42.23%]">
+      <div class="footer-glow-3-breath absolute inset-[-46.15%_-42.23%]">
         <img
           src="/assets/vectors/footer-glow-3.svg"
           alt=""
@@ -145,14 +188,14 @@ const linkGroups: FooterLinkGroup[] = [
             <a
               href="tel:+96877723723"
               data-node-id="650:3306"
-              class="text-[var(--color-neutral-white)] transition-opacity hover:opacity-80"
+              class="footer-link text-[var(--color-neutral-white)]"
             >
               Call +968 7772 3723
             </a>
             <a
               href="mailto:contact@playphone.om"
               data-node-id="650:3308"
-              class="text-[var(--color-neutral-white)] transition-opacity hover:opacity-80"
+              class="footer-link text-[var(--color-neutral-white)]"
             >
               contact@playphone.om
             </a>
@@ -171,7 +214,7 @@ const linkGroups: FooterLinkGroup[] = [
             href="#instagram"
             aria-label="Instagram"
             data-node-id="650:3312"
-            class="relative flex size-[36px] shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0px_0px_0px_1px_#ffffff33]"
+            class="footer-social relative flex size-[36px] shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0px_0px_0px_1px_#ffffff33]"
           >
             <img
               src="/assets/icons/footer-instagram.png"
@@ -184,7 +227,7 @@ const linkGroups: FooterLinkGroup[] = [
             href="#facebook"
             aria-label="Facebook"
             data-node-id="650:3321"
-            class="relative flex size-[36px] shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0px_0px_0px_1px_#ffffff33]"
+            class="footer-social relative flex size-[36px] shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0px_0px_0px_1px_#ffffff33]"
           >
             <img
               src="/assets/icons/footer-facebook.png"
@@ -228,7 +271,7 @@ const linkGroups: FooterLinkGroup[] = [
                   <li class="w-full">
                     <a
                       href={link.href}
-                      class="block w-full font-sans text-[14px] font-medium leading-[19.25px] text-[#ffffffbf] transition-colors hover:text-[var(--color-neutral-white)]"
+                      class="footer-link inline-block font-sans text-[14px] font-medium leading-[19.25px] text-[#ffffffbf]"
                     >
                       {link.label}
                     </a>
@@ -273,9 +316,9 @@ const linkGroups: FooterLinkGroup[] = [
             <a
               href="#request-demo"
               data-node-id="650:3375"
-              class="flex h-[36px] w-full shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-neutral-white)] py-[8px] font-sans text-[14px] font-medium leading-[19.25px] text-[#000000bf] whitespace-nowrap"
+              class="footer-contact-btn btn-press relative flex h-[36px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[var(--color-neutral-white)] py-[8px] font-sans text-[14px] font-medium leading-[19.25px] text-[#000000bf] whitespace-nowrap"
             >
-              Contact us
+              <span class="relative z-[1]">Contact us</span>
             </a>
           </div>
         </div>
@@ -283,3 +326,264 @@ const linkGroups: FooterLinkGroup[] = [
     </div>
   </div>
 </footer>
+
+<style>
+  /* ========================================================================
+     1. "Beyond the Horizon" 2.5s Sunrise Reveal + 16–18s Breathing Cycle
+     ======================================================================== */
+  @keyframes horizon-rise-coral {
+    from {
+      opacity: 0.25;
+      transform: translate3d(0, 32px, 0) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes horizon-rise-mid {
+    from {
+      opacity: 0.4;
+      transform: translate3d(0, 24px, 0) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes horizon-expand-blue {
+    from {
+      opacity: 0.5;
+      transform: translate3d(0, 18px, 0) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes horizon-breath-coral {
+    0%,
+    100% {
+      opacity: 0.92;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(0, -8px, 0) scale(1.04);
+    }
+  }
+
+  @keyframes horizon-breath-blue {
+    0%,
+    100% {
+      opacity: 0.92;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+  }
+
+  @keyframes footer-star-twinkle {
+    0%,
+    100% {
+      opacity: 0.08;
+    }
+    50% {
+      opacity: 0.42;
+    }
+  }
+
+  .footer-horizon[data-horizon-state='pending'] .footer-glow-3 {
+    opacity: 0.25;
+    transform: translate3d(0, 32px, 0) scale(0.9);
+  }
+
+  .footer-horizon[data-horizon-state='pending'] .footer-glow-2 {
+    opacity: 0.4;
+    transform: translate3d(0, 24px, 0) scale(0.94);
+  }
+
+  .footer-horizon[data-horizon-state='pending'] .footer-glow-1 {
+    opacity: 0.5;
+    transform: translate3d(0, 18px, 0) scale(0.94);
+  }
+
+  .footer-horizon[data-horizon-state='visible'] .footer-glow-3 {
+    animation: horizon-rise-coral 2500ms var(--ease-out) 0ms both;
+  }
+
+  .footer-horizon[data-horizon-state='visible'] .footer-glow-2 {
+    animation: horizon-rise-mid 2500ms var(--ease-out) 120ms both;
+  }
+
+  .footer-horizon[data-horizon-state='visible'] .footer-glow-1 {
+    animation: horizon-expand-blue 2500ms var(--ease-out) 200ms both;
+  }
+
+  /* Slow ambient breathing on inner layers (desktop/tablet, paused offscreen) */
+  @media (min-width: 768px) {
+    .footer-glow-3-breath {
+      animation: horizon-breath-coral 16s ease-in-out 2.5s infinite paused;
+    }
+
+    .footer-glow-2-breath {
+      animation: horizon-breath-blue 16s ease-in-out 2.6s infinite paused;
+    }
+
+    .footer-glow-1-breath {
+      animation: horizon-breath-blue 18s ease-in-out 2.7s infinite paused;
+    }
+  }
+
+  .footer-star {
+    opacity: 0.16;
+    animation: footer-star-twinkle var(--fstar-dur, 6s) ease-in-out var(--fstar-delay, 0s) infinite paused;
+  }
+
+  .footer-horizon[data-in-viewport='true'] .footer-glow-3-breath,
+  .footer-horizon[data-in-viewport='true'] .footer-glow-2-breath,
+  .footer-horizon[data-in-viewport='true'] .footer-glow-1-breath,
+  .footer-horizon[data-in-viewport='true'] .footer-star {
+    animation-play-state: running;
+  }
+
+  /* ========================================================================
+     2. Footer Micro-Interactions (pointer-gated, named transitions only)
+     ======================================================================== */
+  .footer-link {
+    position: relative;
+    transition: color 180ms ease;
+  }
+
+  .footer-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.72);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .footer-social {
+    transition:
+      transform 200ms var(--ease-out),
+      box-shadow 200ms ease;
+  }
+
+  .footer-contact-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -120%;
+    width: 80%;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.7) 48%,
+      rgba(23, 109, 181, 0.16) 56%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-18deg) translateX(0);
+    transition: transform 540ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-link:hover {
+      color: var(--color-neutral-white);
+    }
+
+    .footer-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .footer-social:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px rgba(96, 165, 250, 0.55),
+        0 6px 16px rgba(41, 130, 204, 0.35);
+    }
+
+    .footer-contact-btn:hover::after {
+      transform: skewX(-18deg) translateX(340%);
+    }
+  }
+
+  /* ========================================================================
+     Reduced Motion Support
+     ======================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    .footer-glow-1,
+    .footer-glow-2,
+    .footer-glow-3,
+    .footer-glow-1-breath,
+    .footer-glow-2-breath,
+    .footer-glow-3-breath,
+    .footer-star {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .footer-star {
+      opacity: 0.18;
+    }
+
+    .footer-social:hover {
+      transform: none;
+    }
+
+    .footer-contact-btn::after {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const initFooterHorizon = () => {
+    const footers = document.querySelectorAll<HTMLElement>('[data-footer-horizon]');
+
+    footers.forEach((footer) => {
+      if (footer.dataset.initialized === 'true') return;
+      footer.dataset.initialized = 'true';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        footer.dataset.horizonState = 'visible';
+        return;
+      }
+
+      const rect = footer.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        footer.dataset.horizonState = 'visible';
+      } else {
+        footer.dataset.horizonState = 'pending';
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            footer.dataset.inViewport = entry.isIntersecting ? 'true' : 'false';
+            if (entry.isIntersecting && footer.dataset.horizonState === 'pending') {
+              footer.dataset.horizonState = 'visible';
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      observer.observe(footer);
+    });
+  };
+
+  initFooterHorizon();
+</script>
