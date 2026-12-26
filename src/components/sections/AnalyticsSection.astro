@@ -1,12 +1,20 @@
 ---
+import DarkStarfield from '@components/ui/DarkStarfield.astro';
 ---
 
 <section
   id="analytics"
   data-node-id="632:6545"
-  class="w-full bg-[var(--color-surface-dark)]"
+  data-dark-ambient
+  data-analytics-section
+  data-in-viewport="false"
+  data-animate-state="idle"
+  class="analytics-section relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
 >
-  <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center px-5 pb-[28px] pt-[80px] sm:px-8 xl:px-[44px]">
+  <!-- Shared Dark Starfield & Shooting Star Atmosphere (alt constellation for seamless continuity) -->
+  <DarkStarfield variant="alt" />
+
+  <div class="relative z-10 mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center px-5 pb-[28px] pt-[80px] sm:px-8 xl:px-[44px]">
     <div
       data-node-id="632:6546"
       class="flex w-full flex-col items-center gap-[32px]"
@@ -22,7 +30,8 @@
         >
           <div
             data-node-id="632:6613"
-            class="flex h-[36px] w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)]"
+            class="analytics-reveal flex h-[36px] w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)]"
+            style="--reveal-delay: 0ms;"
           >
             <p
               data-node-id="632:6614"
@@ -34,26 +43,39 @@
 
           <h2
             data-node-id="632:6550"
-            class="max-w-[594px] break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text text-center font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[594px] xl:text-[60px] xl:leading-[76px]"
+            class="analytics-reveal max-w-[594px] break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text text-center font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[594px] xl:text-[60px] xl:leading-[76px]"
+            style="--reveal-delay: 80ms;"
           >
             Know how your business is doing
           </h2>
 
           <p
             data-node-id="632:6551"
-            class="break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
+            class="analytics-reveal break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
+            style="--reveal-delay: 160ms;"
           >
             Revenue, sales, orders, production, employee and shop-wise reports in one dashboard.
           </p>
         </div>
       </div>
 
-      <!-- Dashboard Showcase Frame -->
+      <!-- Dashboard Showcase Frame (20px cinematic upward entrance; sharp & stationary once settled) -->
       <div
         data-node-id="632:6587"
-        class="relative aspect-[1352/633] w-full shrink-0 overflow-hidden rounded-[var(--radius-md)] xl:aspect-auto xl:h-[633px]"
+        class="analytics-macbook relative aspect-[1352/633] w-full shrink-0 overflow-hidden rounded-[var(--radius-md)] xl:aspect-auto xl:h-[633px]"
       >
-        <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[var(--radius-md)]">
+        <!-- Soft radial spotlight & slow blue-white light sweep strictly behind the laptop -->
+        <div
+          aria-hidden="true"
+          class="analytics-spotlight pointer-events-none absolute left-1/2 top-[48%] z-0 h-[520px] w-[840px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        />
+        <div
+          aria-hidden="true"
+          class="analytics-light-sweep pointer-events-none absolute inset-y-0 left-[-45%] z-0 hidden w-[42%] md:block"
+        />
+
+        <!-- Original Sharp Stationary Dashboard Mockup -->
+        <div class="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[var(--radius-md)]">
           <img
             src="/assets/images/analytics-dashboard.png"
             alt="Thankam analytics dashboard displaying revenue, sales, orders, and shop-wise reports"
@@ -65,7 +87,7 @@
         <div
           aria-hidden="true"
           data-node-id="632:6588"
-          class="pointer-events-none absolute right-[-127px] top-[-209px] size-[380px]"
+          class="pointer-events-none absolute right-[-127px] top-[-209px] z-[2] size-[380px]"
         >
           <div class="absolute inset-[-29.47%]">
             <img
@@ -79,3 +101,154 @@
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes analytics-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes analytics-macbook-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes analytics-spotlight-breathe {
+    0%,
+    100% {
+      opacity: 0.72;
+      transform: translate(-50%, -50%) scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.03);
+    }
+  }
+
+  @keyframes analytics-sweep {
+    0%,
+    15% {
+      opacity: 0;
+      transform: translateX(0) skewX(-18deg);
+    }
+    30% {
+      opacity: 0.55;
+    }
+    65% {
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translateX(360%) skewX(-18deg);
+    }
+  }
+
+  .analytics-section[data-animate-state='pending'] .analytics-reveal,
+  .analytics-section[data-animate-state='pending'] .analytics-macbook {
+    opacity: 0;
+  }
+
+  .analytics-section[data-animate-state='visible'] .analytics-reveal {
+    animation: analytics-fade-up 520ms var(--ease-out) var(--reveal-delay, 0ms) both;
+  }
+
+  .analytics-section[data-animate-state='visible'] .analytics-macbook {
+    animation: analytics-macbook-up 680ms var(--ease-out) 220ms both;
+  }
+
+  .analytics-spotlight {
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      rgba(41, 130, 204, 0.2) 0%,
+      rgba(23, 109, 181, 0.08) 46%,
+      rgba(17, 17, 17, 0) 76%
+    );
+    animation: analytics-spotlight-breathe 9s ease-in-out infinite paused;
+  }
+
+  .analytics-light-sweep {
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(41, 130, 204, 0) 0%,
+      rgba(41, 130, 204, 0.14) 42%,
+      rgba(224, 242, 254, 0.16) 52%,
+      rgba(41, 130, 204, 0) 100%
+    );
+    animation: analytics-sweep 12s ease-in-out 1.2s infinite paused;
+  }
+
+  .analytics-section[data-in-viewport='true'] .analytics-spotlight,
+  .analytics-section[data-in-viewport='true'] .analytics-light-sweep {
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .analytics-light-sweep {
+      display: none;
+    }
+
+    .analytics-spotlight {
+      animation: none;
+      opacity: 0.85;
+    }
+
+    .analytics-section[data-animate-state='visible'] .analytics-reveal,
+    .analytics-section[data-animate-state='visible'] .analytics-macbook {
+      animation: motion-fade-only 200ms ease both;
+    }
+  }
+</style>
+
+<script>
+  const initAnalyticsMotion = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-analytics-section]');
+
+    sections.forEach((section) => {
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        section.dataset.animateState = 'visible';
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+        section.dataset.animateState = 'visible';
+      } else {
+        section.dataset.animateState = 'pending';
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            section.dataset.inViewport = entry.isIntersecting ? 'true' : 'false';
+            if (entry.isIntersecting && section.dataset.animateState === 'pending') {
+              section.dataset.animateState = 'visible';
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      observer.observe(section);
+    });
+  };
+
+  initAnalyticsMotion();
+</script>

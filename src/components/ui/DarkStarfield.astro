@@ -1,0 +1,218 @@
+---
+interface Props {
+  variant?: 'default' | 'alt';
+}
+
+const { variant = 'default' } = Astro.props;
+
+interface Star {
+  left: string;
+  top: string;
+  size: string;
+  blue?: boolean;
+  dur: string;
+  delay: string;
+  desktopOnly?: boolean;
+}
+
+const defaultStars: Star[] = [
+  { left: '5%', top: '12%', size: '2px', dur: '5.2s', delay: '0.4s' },
+  { left: '16%', top: '7%', size: '1.5px', blue: true, dur: '6.0s', delay: '1.8s', desktopOnly: true },
+  { left: '28%', top: '18%', size: '2px', blue: true, dur: '4.9s', delay: '0.9s' },
+  { left: '43%', top: '9%', size: '1.5px', dur: '5.7s', delay: '2.6s', desktopOnly: true },
+  { left: '58%', top: '14%', size: '2px', dur: '6.3s', delay: '1.1s' },
+  { left: '74%', top: '8%', size: '1.5px', blue: true, dur: '4.8s', delay: '3.2s', desktopOnly: true },
+  { left: '89%', top: '16%', size: '2px', blue: true, dur: '5.5s', delay: '0.6s' },
+  { left: '11%', top: '52%', size: '1.5px', dur: '6.1s', delay: '2.2s', desktopOnly: true },
+  { left: '36%', top: '61%', size: '2px', blue: true, dur: '5.0s', delay: '1.4s' },
+  { left: '66%', top: '56%', size: '1.5px', dur: '5.8s', delay: '3.5s', desktopOnly: true },
+  { left: '84%', top: '48%', size: '2px', dur: '4.7s', delay: '0.8s' },
+  { left: '94%', top: '64%', size: '1.5px', blue: true, dur: '6.2s', delay: '2.9s', desktopOnly: true },
+  { left: '19%', top: '86%', size: '2px', blue: true, dur: '5.4s', delay: '1.6s' },
+  { left: '52%', top: '89%', size: '1.5px', dur: '4.6s', delay: '0.3s', desktopOnly: true },
+  { left: '79%', top: '84%', size: '2px', dur: '5.9s', delay: '2.4s' },
+  { left: '91%', top: '91%', size: '1.5px', blue: true, dur: '5.1s', delay: '1.2s', desktopOnly: true },
+];
+
+const altStars: Star[] = [
+  { left: '8%', top: '9%', size: '1.5px', blue: true, dur: '5.6s', delay: '0.7s' },
+  { left: '21%', top: '15%', size: '2px', dur: '4.8s', delay: '2.1s', desktopOnly: true },
+  { left: '34%', top: '6%', size: '1.5px', blue: true, dur: '6.2s', delay: '1.3s' },
+  { left: '49%', top: '13%', size: '2px', dur: '5.1s', delay: '3.0s', desktopOnly: true },
+  { left: '64%', top: '8%', size: '2px', blue: true, dur: '5.9s', delay: '0.4s' },
+  { left: '78%', top: '18%', size: '1.5px', dur: '4.7s', delay: '2.7s', desktopOnly: true },
+  { left: '92%', top: '11%', size: '2px', blue: true, dur: '6.0s', delay: '1.5s' },
+  { left: '6%', top: '41%', size: '2px', dur: '5.4s', delay: '2.9s' },
+  { left: '15%', top: '66%', size: '1.5px', blue: true, dur: '4.9s', delay: '0.9s', desktopOnly: true },
+  { left: '26%', top: '34%', size: '1.5px', dur: '6.3s', delay: '1.9s', desktopOnly: true },
+  { left: '83%', top: '37%', size: '2px', blue: true, dur: '5.2s', delay: '3.3s' },
+  { left: '95%', top: '54%', size: '1.5px', dur: '5.8s', delay: '0.6s', desktopOnly: true },
+  { left: '10%', top: '84%', size: '2px', blue: true, dur: '4.6s', delay: '2.3s' },
+  { left: '88%', top: '82%', size: '1.5px', dur: '5.5s', delay: '1.1s' },
+  { left: '72%', top: '26%', size: '1.5px', blue: true, dur: '6.1s', delay: '2.5s', desktopOnly: true },
+];
+
+const stars = variant === 'alt' ? altStars : defaultStars;
+---
+
+<div aria-hidden="true" class="dark-starfield pointer-events-none absolute inset-0 z-0 overflow-hidden">
+  {
+    stars.map((star) => (
+      <span
+        class:list={[
+          'dark-sf-star absolute rounded-full',
+          star.blue ? 'bg-[#7cc4fa]' : 'bg-white',
+          star.desktopOnly && 'hidden md:block',
+        ]}
+        style={`left:${star.left};top:${star.top};width:${star.size};height:${star.size};--sf-dur:${star.dur};--sf-delay:${star.delay};`}
+      />
+    ))
+  }
+  <span
+    class:list={[
+      'dark-sf-shoot hidden md:block',
+      variant === 'alt' ? 'dark-sf-shoot--alt' : 'dark-sf-shoot--default',
+    ]}
+  />
+</div>
+
+<style is:global>
+  @keyframes dark-sf-twinkle {
+    0%,
+    100% {
+      opacity: 0.14;
+      transform: scale(0.9);
+    }
+    50% {
+      opacity: 0.68;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes dark-sf-shoot-a {
+    0%,
+    89% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-22deg);
+    }
+    91% {
+      opacity: 0.6;
+    }
+    97% {
+      opacity: 0;
+      transform: translate3d(-240px, 98px, 0) rotate(-22deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-240px, 98px, 0) rotate(-22deg);
+    }
+  }
+
+  @keyframes dark-sf-shoot-b {
+    0%,
+    90% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-25deg);
+    }
+    92% {
+      opacity: 0.55;
+    }
+    98% {
+      opacity: 0;
+      transform: translate3d(-220px, 102px, 0) rotate(-25deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-220px, 102px, 0) rotate(-25deg);
+    }
+  }
+
+  .dark-sf-star {
+    opacity: 0.22;
+    animation: dark-sf-twinkle var(--sf-dur, 5.2s) ease-in-out var(--sf-delay, 0s) infinite paused;
+  }
+
+  .dark-sf-shoot {
+    position: absolute;
+    height: 1px;
+    width: 92px;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(147, 197, 253, 0.78) 0%,
+      rgba(255, 255, 255, 0.42) 30%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation-play-state: paused;
+  }
+
+  .dark-sf-shoot--default {
+    right: 18%;
+    top: 12%;
+    animation: dark-sf-shoot-a 12.6s linear 3s infinite paused;
+  }
+
+  .dark-sf-shoot--alt {
+    right: 26%;
+    top: 15%;
+    animation: dark-sf-shoot-b 14.4s linear 5.5s infinite paused;
+  }
+
+  [data-dark-ambient][data-in-viewport='true'] .dark-sf-star,
+  [data-dark-ambient][data-in-viewport='true'] .dark-sf-shoot {
+    animation-play-state: running;
+  }
+
+  /* Shared dark spotlight card micro-interaction */
+  .dark-spotlight-card {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .dark-spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(41, 130, 204, 0.2) 0%,
+      rgba(23, 109, 181, 0.06) 45%,
+      transparent 75%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dark-spotlight-card:hover {
+      border-color: rgba(41, 130, 204, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .dark-spotlight-card--lift:hover {
+      transform: translateY(-3px);
+    }
+
+    .dark-spotlight-card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dark-sf-shoot {
+      display: none;
+    }
+
+    .dark-sf-star {
+      animation: none;
+    }
+
+    .dark-spotlight-card--lift:hover {
+      transform: none;
+    }
+  }
+</style>

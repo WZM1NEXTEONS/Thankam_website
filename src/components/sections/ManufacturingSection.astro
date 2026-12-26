@@ -6,6 +6,7 @@ interface ChecklistItem {
 }
 
 interface StageItem {
+  index: number;
   nodeId: string;
   label: string;
   imgSrc: string;
@@ -18,6 +19,16 @@ interface MetricCard {
   nodeId: string;
   title: string;
   description: string;
+}
+
+interface StarParticle {
+  left: string;
+  top: string;
+  size: string;
+  blue?: boolean;
+  duration: string;
+  delay: string;
+  desktopOnly?: boolean;
 }
 
 const checklist: ChecklistItem[] = [
@@ -45,6 +56,7 @@ const checklist: ChecklistItem[] = [
 
 const stages: StageItem[] = [
   {
+    index: 1,
     nodeId: '632:6393',
     label: 'Order verified',
     imgSrc: '/assets/images/mfg-step-verified.png',
@@ -53,6 +65,7 @@ const stages: StageItem[] = [
     imgClass: 'left-[-42.73%] top-[-20.68%] h-[152.55%] w-[182.27%]',
   },
   {
+    index: 2,
     nodeId: '632:6397',
     label: 'Work assigned',
     imgSrc: '/assets/images/mfg-step-assigned.png',
@@ -61,6 +74,7 @@ const stages: StageItem[] = [
     imgClass: 'left-[-15.38%] top-[-20.83%] h-[141.67%] w-[130.77%]',
   },
   {
+    index: 3,
     nodeId: '632:6401',
     label: 'Production stages',
     imgSrc: '/assets/images/mfg-step-stages.png',
@@ -69,6 +83,7 @@ const stages: StageItem[] = [
     imgClass: 'left-[-16.42%] top-[-22.07%] h-[144.14%] w-[132.84%]',
   },
   {
+    index: 4,
     nodeId: '632:6405',
     label: 'Work completed',
     imgSrc: '/assets/images/mfg-step-verified.png',
@@ -77,6 +92,7 @@ const stages: StageItem[] = [
     imgClass: 'left-[-42.73%] top-[-20.68%] h-[152.55%] w-[182.27%]',
   },
   {
+    index: 5,
     nodeId: '632:6409',
     label: 'Delivery',
     imgSrc: '/assets/images/mfg-step-delivery.png',
@@ -105,25 +121,99 @@ const metricCards: MetricCard[] = [
 ];
 
 const stageLineLefts = [
-  { nodeId: '632:6431', left: 'left-[197px]' },
-  { nodeId: '632:6432', left: 'left-[470px]' },
-  { nodeId: '632:6433', left: 'left-[750px]' },
-  { nodeId: '632:6434', left: 'left-[1031px]' },
+  { index: 1, nodeId: '632:6431', left: 'left-[197px]' },
+  { index: 2, nodeId: '632:6432', left: 'left-[470px]' },
+  { index: 3, nodeId: '632:6433', left: 'left-[750px]' },
+  { index: 4, nodeId: '632:6434', left: 'left-[1031px]' },
+];
+
+const stars: StarParticle[] = [
+  { left: '6%', top: '8%', size: '2px', duration: '4.8s', delay: '0.2s' },
+  { left: '14%', top: '19%', size: '1.5px', blue: true, duration: '5.6s', delay: '1.4s', desktopOnly: true },
+  { left: '24%', top: '6%', size: '2px', blue: true, duration: '6.2s', delay: '2.1s' },
+  { left: '33%', top: '24%', size: '1.5px', duration: '4.4s', delay: '0.8s', desktopOnly: true },
+  { left: '42%', top: '11%', size: '2px', duration: '5.9s', delay: '3.0s' },
+  { left: '51%', top: '7%', size: '1.5px', blue: true, duration: '4.6s', delay: '1.1s', desktopOnly: true },
+  { left: '61%', top: '15%', size: '2px', duration: '6.4s', delay: '2.6s' },
+  { left: '72%', top: '9%', size: '2.5px', blue: true, duration: '5.1s', delay: '0.5s' },
+  { left: '83%', top: '14%', size: '1.5px', duration: '4.9s', delay: '3.4s', desktopOnly: true },
+  { left: '92%', top: '7%', size: '2px', blue: true, duration: '5.8s', delay: '1.9s' },
+  { left: '95%', top: '23%', size: '1.5px', duration: '6.1s', delay: '0.7s', desktopOnly: true },
+  { left: '8%', top: '39%', size: '1.5px', blue: true, duration: '5.3s', delay: '2.8s' },
+  { left: '21%', top: '48%', size: '2px', duration: '6.5s', delay: '1.2s', desktopOnly: true },
+  { left: '38%', top: '42%', size: '1.5px', blue: true, duration: '4.7s', delay: '3.7s', desktopOnly: true },
+  { left: '12%', top: '62%', size: '2px', duration: '5.4s', delay: '0.9s' },
+  { left: '29%', top: '68%', size: '1.5px', blue: true, duration: '6.0s', delay: '2.3s', desktopOnly: true },
+  { left: '46%', top: '57%', size: '2px', duration: '4.5s', delay: '1.7s', desktopOnly: true },
+  { left: '88%', top: '52%', size: '2px', blue: true, duration: '5.7s', delay: '3.1s' },
+  { left: '76%', top: '66%', size: '1.5px', duration: '6.3s', delay: '0.4s', desktopOnly: true },
+  { left: '6%', top: '82%', size: '1.5px', blue: true, duration: '5.2s', delay: '2.5s' },
+  { left: '94%', top: '79%', size: '2px', duration: '4.8s', delay: '1.5s' },
 ];
 ---
 
 <section
   id="manufacturing"
   data-node-id="632:6347"
-  class="relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
+  data-mfg-section
+  data-animate-state="idle"
+  data-in-viewport="false"
+  data-pipeline-active="false"
+  data-motion-paused="false"
+  class="mfg-section relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
 >
+  <!-- Layer 0: Atmospheric Starfield, Shooting Stars & Soft MacBook Glow -->
+  <div aria-hidden="true" class="mfg-atmosphere pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <!-- Subtle navy-blue ambient glow behind MacBook -->
+    <div
+      class="absolute left-1/2 top-[160px] h-[540px] w-[760px] -translate-x-1/2 rounded-full xl:left-[520px] xl:translate-x-0"
+      style="background: radial-gradient(50% 50% at 50% 50%, rgba(23, 109, 181, 0.16) 0%, rgba(0, 37, 74, 0.08) 48%, rgba(17, 17, 17, 0) 76%);"
+    />
+
+    <!-- Scattered white & pale-blue twinkling stars -->
+    {
+      stars.map((star) => (
+        <span
+          class:list={[
+            'mfg-star absolute rounded-full',
+            star.blue ? 'bg-[#7cc4fa]' : 'bg-white',
+            star.desktopOnly && 'hidden md:block',
+          ]}
+          style={`left:${star.left};top:${star.top};width:${star.size};height:${star.size};--star-dur:${star.duration};--star-delay:${star.delay};`}
+        />
+      ))
+    }
+
+    <!-- Occasional subtle shooting stars (desktop/tablet only) -->
+    <span class="mfg-shooting-star mfg-shooting-star--1 hidden md:block" />
+    <span class="mfg-shooting-star mfg-shooting-star--2 hidden md:block" />
+  </div>
+
   <div class="relative mx-auto w-full max-w-[var(--container-max)] px-5 py-10 sm:px-8 xl:min-h-[1345px] xl:px-0 xl:py-0">
-    <!-- Desktop Exact MacBook Showcase -->
+    <!-- Subtle Pause / Resume Decorative Motion Control -->
+    <button
+      type="button"
+      data-mfg-toggle
+      aria-pressed="false"
+      aria-label="Pause background motion"
+      title="Pause decorative motion"
+      class="mfg-motion-toggle absolute right-5 top-8 z-20 flex size-[28px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#272727]/80 text-white/60 transition-colors duration-150 hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-bright)] sm:right-8 xl:right-[44px] xl:top-[36px]"
+    >
+      <svg data-mfg-pause-icon width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <rect x="2.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
+        <rect x="7.25" y="2" width="2.5" height="8" rx="0.75" fill="currentColor" />
+      </svg>
+      <svg data-mfg-play-icon width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" class="hidden">
+        <path d="M3 2.25L9.75 6L3 9.75V2.25Z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <!-- Desktop Exact MacBook Showcase (20px entrance + clamped scroll depth) -->
     <div
       data-node-id="632:6348"
-      class="pointer-events-none absolute left-[342px] top-[234px] z-[1] hidden h-[756px] w-[1265.266px] xl:block"
+      class="mfg-macbook-enter pointer-events-none absolute left-[342px] top-[234px] z-[1] hidden h-[756px] w-[1265.266px] xl:block"
     >
-      <div class="absolute inset-0 overflow-hidden">
+      <div data-mfg-parallax class="mfg-macbook-parallax absolute inset-0 overflow-hidden">
         <img
           src="/assets/images/mfg-macbook.png"
           alt="Thankam manufacturing dashboard displayed on a MacBook Pro"
@@ -136,7 +226,8 @@ const stageLineLefts = [
     <!-- Header Block -->
     <div
       data-node-id="632:6349"
-      class="relative z-10 flex flex-col items-start xl:absolute xl:left-[44px] xl:right-[44px] xl:top-[32px]"
+      class="mfg-reveal relative z-10 flex flex-col items-start xl:absolute xl:left-[44px] xl:right-[44px] xl:top-[32px]"
+      style="--reveal-delay: 0ms;"
     >
       <div
         data-node-id="632:6350"
@@ -181,7 +272,10 @@ const stageLineLefts = [
       data-node-id="632:6357"
       class="relative z-10 mt-10 flex flex-col items-start gap-[24px] xl:absolute xl:left-[44px] xl:right-[921px] xl:top-[329.5px] xl:mt-0"
     >
-      <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+      <h3
+        class="mfg-reveal font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]"
+        style="--reveal-delay: 120ms;"
+      >
         From order verification to finished jewellery.
       </h3>
 
@@ -190,10 +284,11 @@ const stageLineLefts = [
         class="flex w-full shrink-0 flex-col items-start gap-[20px]"
       >
         {
-          checklist.map((item) => (
+          checklist.map((item, idx) => (
             <li
               data-node-id={item.nodeId}
-              class="flex w-full shrink-0 items-start gap-[12px]"
+              class="mfg-reveal flex w-full shrink-0 items-start gap-[12px]"
+              style={`--reveal-delay: ${190 + idx * 70}ms;`}
             >
               <span class="relative size-[24px] shrink-0">
                 <img
@@ -214,7 +309,7 @@ const stageLineLefts = [
     </div>
 
     <!-- Responsive MacBook Mockup (< 1280px) -->
-    <div class="relative z-[1] my-10 w-full overflow-hidden rounded-[var(--radius-md)] xl:hidden">
+    <div class="mfg-macbook-enter relative z-[1] my-10 w-full overflow-hidden rounded-[var(--radius-md)] xl:hidden">
       <div class="relative aspect-[1265/756] w-full overflow-hidden">
         <img
           src="/assets/images/mfg-macbook.png"
@@ -233,6 +328,7 @@ const stageLineLefts = [
       <!-- 5-Stage Production Pipeline -->
       <div
         data-node-id="632:6389"
+        data-mfg-pipeline
         class="flex w-full shrink-0 flex-col items-center gap-[32px]"
       >
         <h3 class="w-full text-center font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
@@ -251,21 +347,27 @@ const stageLineLefts = [
               stages.map((stage) => (
                 <div
                   data-node-id={stage.nodeId}
-                  class="relative flex min-w-px flex-1 flex-col items-center justify-center gap-[10px] overflow-hidden rounded-[var(--radius-md)] px-4 py-[16px] xl:px-[65px]"
+                  class:list={[
+                    'mfg-stage relative flex min-w-px flex-1 flex-col items-center justify-center gap-[10px] rounded-[var(--radius-md)] px-4 py-[16px] xl:px-[65px]',
+                    `mfg-stage--${stage.index}`,
+                  ]}
                 >
-                  <div class="relative size-[40px] shrink-0 overflow-hidden">
-                    <div class:list={['absolute -translate-x-1/2 -translate-y-1/2', stage.boxClass]}>
-                      <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                        <img
-                          src={stage.imgSrc}
-                          alt={stage.imgAlt}
-                          loading="lazy"
-                          class:list={['absolute max-w-none', stage.imgClass]}
-                        />
+                  <div class="mfg-stage-icon relative size-[40px] shrink-0">
+                    <span aria-hidden="true" class="mfg-stage-glow pointer-events-none absolute -inset-[10px] rounded-full" />
+                    <div class="relative size-full overflow-hidden">
+                      <div class:list={['absolute -translate-x-1/2 -translate-y-1/2', stage.boxClass]}>
+                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                          <img
+                            src={stage.imgSrc}
+                            alt={stage.imgAlt}
+                            loading="lazy"
+                            class:list={['absolute max-w-none', stage.imgClass]}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <p class="whitespace-nowrap text-center font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+                  <p class="mfg-stage-label whitespace-nowrap text-center font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
                     {stage.label}
                   </p>
                 </div>
@@ -275,7 +377,7 @@ const stageLineLefts = [
         </div>
       </div>
 
-      <!-- 3 Dark Feature Cards -->
+      <!-- 3 Dark Feature Cards with Cursor Spotlight -->
       <div
         data-node-id="632:6413"
         class="grid w-full shrink-0 grid-cols-1 gap-[16px] md:grid-cols-3 xl:flex xl:h-[136px] xl:items-start"
@@ -284,12 +386,13 @@ const stageLineLefts = [
           metricCards.map((card) => (
             <article
               data-node-id={card.nodeId}
-              class="relative flex min-h-[124px] min-w-px flex-1 flex-col items-center justify-center gap-[10px] overflow-hidden rounded-[12px] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-6 py-[16px] text-center backdrop-blur-[6px] xl:h-[136px] xl:px-[48px]"
+              data-spotlight-card
+              class="mfg-spotlight-card relative flex min-h-[124px] min-w-px flex-1 flex-col items-center justify-center gap-[10px] overflow-hidden rounded-[12px] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-6 py-[16px] text-center backdrop-blur-[6px] xl:h-[136px] xl:px-[48px]"
             >
-              <h4 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)]">
+              <h4 class="relative z-[1] font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)]">
                 {card.title}
               </h4>
-              <p class="font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+              <p class="relative z-[1] font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
                 {card.description}
               </p>
             </article>
@@ -338,9 +441,9 @@ const stageLineLefts = [
           </div>
 
           <a
-            href="#book-demo"
+            href="#request-demo"
             data-node-id="632:6429"
-            class="relative z-10 flex h-[var(--button-height)] w-full shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-bg-brand)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] whitespace-nowrap md:w-[260px] xl:w-[399px]"
+            class="mfg-demo-cta btn-press relative z-10 flex h-[var(--button-height)] w-full shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-bg-brand)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] whitespace-nowrap md:w-[260px] xl:w-[399px]"
           >
             Book a Demo
           </a>
@@ -348,7 +451,7 @@ const stageLineLefts = [
       </div>
     </div>
 
-    <!-- Desktop Exact Dotted Connectors Between Pipeline Icons -->
+    <!-- Desktop Exact Dotted Connectors + Travelling Blue Signal -->
     {
       stageLineLefts.map((line) => (
         <div
@@ -366,8 +469,482 @@ const stageLineLefts = [
               class="block size-full max-w-none"
             />
           </div>
+          <div class="absolute inset-x-0 top-[-4px] h-[8px] overflow-hidden">
+            <span class:list={['mfg-line-signal', `mfg-line-signal--${line.index}`]} />
+          </div>
         </div>
       ))
     }
   </div>
 </section>
+
+<style>
+  /* ========================================================================
+     1. Background Starfield & Shooting Stars (paused when offscreen)
+     ======================================================================== */
+  @keyframes mfg-twinkle {
+    0%,
+    100% {
+      opacity: 0.14;
+      transform: scale(0.9);
+    }
+    50% {
+      opacity: 0.72;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes mfg-shoot-1 {
+    0%,
+    89% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-24deg);
+    }
+    91% {
+      opacity: 0.65;
+    }
+    97% {
+      opacity: 0;
+      transform: translate3d(-260px, 116px, 0) rotate(-24deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-260px, 116px, 0) rotate(-24deg);
+    }
+  }
+
+  @keyframes mfg-shoot-2 {
+    0%,
+    90% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-21deg);
+    }
+    92% {
+      opacity: 0.55;
+    }
+    98% {
+      opacity: 0;
+      transform: translate3d(-220px, 84px, 0) rotate(-21deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-220px, 84px, 0) rotate(-21deg);
+    }
+  }
+
+  .mfg-star {
+    opacity: 0.25;
+    animation: mfg-twinkle var(--star-dur, 5s) ease-in-out var(--star-delay, 0s) infinite;
+    animation-play-state: paused;
+  }
+
+  .mfg-shooting-star {
+    position: absolute;
+    height: 1px;
+    width: 96px;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(147, 197, 253, 0.8) 0%,
+      rgba(255, 255, 255, 0.45) 30%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation-play-state: paused;
+  }
+
+  .mfg-shooting-star--1 {
+    right: 14%;
+    top: 10%;
+    animation: mfg-shoot-1 11.5s linear 2s infinite;
+  }
+
+  .mfg-shooting-star--2 {
+    right: 48%;
+    top: 6%;
+    animation: mfg-shoot-2 14.2s linear 7.5s infinite;
+  }
+
+  .mfg-section[data-in-viewport='true'][data-motion-paused='false'] .mfg-star,
+  .mfg-section[data-in-viewport='true'][data-motion-paused='false'] .mfg-shooting-star {
+    animation-play-state: running;
+  }
+
+  /* ========================================================================
+     2. Staggered Content & MacBook Reveal + Scroll Parallax
+     ======================================================================== */
+  @keyframes mfg-reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes mfg-macbook-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mfg-section[data-animate-state='pending'] .mfg-reveal,
+  .mfg-section[data-animate-state='pending'] .mfg-macbook-enter {
+    opacity: 0;
+  }
+
+  .mfg-section[data-animate-state='visible'] .mfg-reveal {
+    animation: mfg-reveal-up 520ms var(--ease-out) var(--reveal-delay, 0ms) both;
+  }
+
+  .mfg-section[data-animate-state='visible'] .mfg-macbook-enter {
+    animation: mfg-macbook-up 660ms var(--ease-out) 180ms both;
+  }
+
+  .mfg-macbook-parallax {
+    will-change: transform;
+  }
+
+  /* ========================================================================
+     3. Production Pipeline (4s active sequence + 3s pause = 7s cycle)
+     ======================================================================== */
+  .mfg-stage-icon {
+    transform-origin: center;
+  }
+
+  .mfg-stage-glow {
+    opacity: 0;
+    background: radial-gradient(
+      circle,
+      rgba(41, 130, 204, 0.52) 0%,
+      rgba(23, 109, 181, 0.16) 55%,
+      rgba(23, 109, 181, 0) 75%
+    );
+  }
+
+  .mfg-line-signal {
+    position: absolute;
+    left: -52px;
+    top: 3px;
+    height: 2px;
+    width: 52px;
+    border-radius: 9999px;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(41, 130, 204, 0) 0%,
+      rgba(96, 165, 250, 0.9) 65%,
+      rgba(224, 242, 254, 1) 100%
+    );
+    box-shadow: 0 0 10px rgba(41, 130, 204, 0.85);
+  }
+
+  /* Stage pulse keyframes mapped onto shared 7s cycle */
+  @keyframes mfg-stage-pulse-1 {
+    0%, 100% { transform: scale(1); }
+    4% { transform: scale(1.09); }
+    11% { transform: scale(1); }
+  }
+  @keyframes mfg-stage-glow-1 {
+    0%, 100% { opacity: 0; }
+    4% { opacity: 0.95; }
+    12% { opacity: 0; }
+  }
+
+  @keyframes mfg-stage-pulse-2 {
+    0%, 12%, 100% { transform: scale(1); }
+    16% { transform: scale(1.09); }
+    23% { transform: scale(1); }
+  }
+  @keyframes mfg-stage-glow-2 {
+    0%, 12%, 100% { opacity: 0; }
+    16% { opacity: 0.95; }
+    24% { opacity: 0; }
+  }
+
+  @keyframes mfg-stage-pulse-3 {
+    0%, 24%, 100% { transform: scale(1); }
+    28% { transform: scale(1.09); }
+    35% { transform: scale(1); }
+  }
+  @keyframes mfg-stage-glow-3 {
+    0%, 24%, 100% { opacity: 0; }
+    28% { opacity: 0.95; }
+    36% { opacity: 0; }
+  }
+
+  @keyframes mfg-stage-pulse-4 {
+    0%, 36%, 100% { transform: scale(1); }
+    40% { transform: scale(1.09); }
+    47% { transform: scale(1); }
+  }
+  @keyframes mfg-stage-glow-4 {
+    0%, 36%, 100% { opacity: 0; }
+    40% { opacity: 0.95; }
+    48% { opacity: 0; }
+  }
+
+  @keyframes mfg-stage-pulse-5 {
+    0%, 48%, 100% { transform: scale(1); }
+    52% { transform: scale(1.09); }
+    59% { transform: scale(1); }
+  }
+  @keyframes mfg-stage-glow-5 {
+    0%, 48%, 100% { opacity: 0; }
+    52% { opacity: 0.95; }
+    60% { opacity: 0; }
+  }
+
+  /* Travelling signals across the 4 dotted lines (216px + 52px = 268px) */
+  @keyframes mfg-signal-1 {
+    0%, 4%, 100% { opacity: 0; transform: translateX(0); }
+    6% { opacity: 1; }
+    14% { opacity: 1; transform: translateX(268px); }
+    16% { opacity: 0; transform: translateX(268px); }
+  }
+
+  @keyframes mfg-signal-2 {
+    0%, 16%, 100% { opacity: 0; transform: translateX(0); }
+    18% { opacity: 1; }
+    26% { opacity: 1; transform: translateX(268px); }
+    28% { opacity: 0; transform: translateX(268px); }
+  }
+
+  @keyframes mfg-signal-3 {
+    0%, 28%, 100% { opacity: 0; transform: translateX(0); }
+    30% { opacity: 1; }
+    38% { opacity: 1; transform: translateX(268px); }
+    40% { opacity: 0; transform: translateX(268px); }
+  }
+
+  @keyframes mfg-signal-4 {
+    0%, 40%, 100% { opacity: 0; transform: translateX(0); }
+    42% { opacity: 1; }
+    50% { opacity: 1; transform: translateX(268px); }
+    52% { opacity: 0; transform: translateX(268px); }
+  }
+
+  .mfg-stage--1 .mfg-stage-icon { animation: mfg-stage-pulse-1 7s var(--ease-out) infinite paused; }
+  .mfg-stage--1 .mfg-stage-glow { animation: mfg-stage-glow-1 7s ease-out infinite paused; }
+  .mfg-stage--2 .mfg-stage-icon { animation: mfg-stage-pulse-2 7s var(--ease-out) infinite paused; }
+  .mfg-stage--2 .mfg-stage-glow { animation: mfg-stage-glow-2 7s ease-out infinite paused; }
+  .mfg-stage--3 .mfg-stage-icon { animation: mfg-stage-pulse-3 7s var(--ease-out) infinite paused; }
+  .mfg-stage--3 .mfg-stage-glow { animation: mfg-stage-glow-3 7s ease-out infinite paused; }
+  .mfg-stage--4 .mfg-stage-icon { animation: mfg-stage-pulse-4 7s var(--ease-out) infinite paused; }
+  .mfg-stage--4 .mfg-stage-glow { animation: mfg-stage-glow-4 7s ease-out infinite paused; }
+  .mfg-stage--5 .mfg-stage-icon { animation: mfg-stage-pulse-5 7s var(--ease-out) infinite paused; }
+  .mfg-stage--5 .mfg-stage-glow { animation: mfg-stage-glow-5 7s ease-out infinite paused; }
+
+  .mfg-line-signal--1 { animation: mfg-signal-1 7s linear infinite paused; }
+  .mfg-line-signal--2 { animation: mfg-signal-2 7s linear infinite paused; }
+  .mfg-line-signal--3 { animation: mfg-signal-3 7s linear infinite paused; }
+  .mfg-line-signal--4 { animation: mfg-signal-4 7s linear infinite paused; }
+
+  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-stage-icon,
+  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-stage-glow,
+  .mfg-section[data-pipeline-active='true'][data-motion-paused='false'] .mfg-line-signal {
+    animation-play-state: running;
+  }
+
+  /* ========================================================================
+     4. Cursor-Following Spotlight Cards & CTA Feedback
+     ======================================================================== */
+  .mfg-spotlight-card {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .mfg-spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(41, 130, 204, 0.2) 0%,
+      rgba(23, 109, 181, 0.06) 45%,
+      transparent 75%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  .mfg-demo-cta {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 180ms ease,
+      box-shadow 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mfg-spotlight-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(41, 130, 204, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .mfg-spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .mfg-demo-cta:hover {
+      background-color: #1c7bc9;
+      box-shadow: 0 8px 24px rgba(23, 109, 181, 0.36);
+    }
+  }
+
+  /* ========================================================================
+     Reduced Motion Support
+     ======================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    .mfg-motion-toggle,
+    .mfg-shooting-star,
+    .mfg-line-signal {
+      display: none;
+    }
+
+    .mfg-star,
+    .mfg-stage-icon,
+    .mfg-stage-glow {
+      animation: none;
+    }
+
+    .mfg-section[data-animate-state='visible'] .mfg-reveal,
+    .mfg-section[data-animate-state='visible'] .mfg-macbook-enter {
+      animation: motion-fade-only 200ms ease both;
+    }
+
+    .mfg-spotlight-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const initManufacturingMotion = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-mfg-section]');
+
+    sections.forEach((section) => {
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toggleBtn = section.querySelector<HTMLButtonElement>('[data-mfg-toggle]');
+      const pauseIcon = section.querySelector<SVGElement>('[data-mfg-pause-icon]');
+      const playIcon = section.querySelector<SVGElement>('[data-mfg-play-icon]');
+      const pipelineEl = section.querySelector<HTMLElement>('[data-mfg-pipeline]');
+      const parallaxEl = section.querySelector<HTMLElement>('[data-mfg-parallax]');
+      const spotlightCards = section.querySelectorAll<HTMLElement>('[data-spotlight-card]');
+
+      // Pause / resume continuous decorative motion
+      toggleBtn?.addEventListener('click', () => {
+        const nextPaused = section.dataset.motionPaused !== 'true';
+        section.dataset.motionPaused = nextPaused ? 'true' : 'false';
+        toggleBtn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
+        toggleBtn.setAttribute(
+          'aria-label',
+          nextPaused ? 'Resume background motion' : 'Pause background motion',
+        );
+        toggleBtn.setAttribute(
+          'title',
+          nextPaused ? 'Resume decorative motion' : 'Pause decorative motion',
+        );
+        pauseIcon?.classList.toggle('hidden', nextPaused);
+        playIcon?.classList.toggle('hidden', !nextPaused);
+      });
+
+      // Cursor-following spotlight on feature cards (fine pointer only)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        spotlightCards.forEach((card) => {
+          card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        section.dataset.animateState = 'visible';
+        return;
+      }
+
+      // Reveal once on scroll
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+        section.dataset.animateState = 'visible';
+      } else {
+        section.dataset.animateState = 'pending';
+      }
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            section.dataset.inViewport = entry.isIntersecting ? 'true' : 'false';
+            if (entry.isIntersecting && section.dataset.animateState === 'pending') {
+              section.dataset.animateState = 'visible';
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      sectionObserver.observe(section);
+
+      // Run 7s pipeline cycle only while workflow is visible
+      if (pipelineEl) {
+        const pipelineObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              section.dataset.pipelineActive = entry.isIntersecting ? 'true' : 'false';
+            });
+          },
+          { threshold: 0.25 },
+        );
+        pipelineObserver.observe(pipelineEl);
+      }
+
+      // Clamped subtle MacBook scroll depth (±10px) on desktop while onscreen
+      if (parallaxEl) {
+        let rafPending = false;
+        const updateParallax = () => {
+          rafPending = false;
+          if (
+            window.innerWidth < 1280 ||
+            section.dataset.inViewport !== 'true' ||
+            section.dataset.motionPaused === 'true'
+          ) {
+            return;
+          }
+          const bounds = section.getBoundingClientRect();
+          const viewportMid = window.innerHeight * 0.5;
+          const sectionMid = bounds.top + bounds.height * 0.4;
+          const progress = Math.max(-1, Math.min(1, (sectionMid - viewportMid) / window.innerHeight));
+          const offset = Math.round(progress * 10 * 10) / 10; // clamped to [-10px, +10px]
+          parallaxEl.style.transform = `translate3d(0, ${offset}px, 0)`;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!rafPending && section.dataset.inViewport === 'true') {
+              rafPending = true;
+              window.requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true },
+        );
+      }
+    });
+  };
+
+  initManufacturingMotion();
+</script>

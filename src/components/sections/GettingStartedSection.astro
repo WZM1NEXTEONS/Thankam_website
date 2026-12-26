@@ -1,4 +1,6 @@
 ---
+import DarkStarfield from '@components/ui/DarkStarfield.astro';
+
 interface ChecklistItem {
   nodeId: string;
   title: string;
@@ -6,6 +8,7 @@ interface ChecklistItem {
 }
 
 interface OnboardingStep {
+  index: number;
   nodeId: string;
   step: string;
   title: string;
@@ -37,18 +40,21 @@ const checklist: ChecklistItem[] = [
 
 const onboardingSteps: OnboardingStep[] = [
   {
+    index: 1,
     nodeId: '632:5992',
     step: 'Step 1',
     title: 'Request a demo',
     description: 'Share a few details about your business.',
   },
   {
+    index: 2,
     nodeId: '632:5997',
     step: 'Step 2',
     title: 'Discuss your requirements',
     description: 'Explore Thankam with our team.',
   },
   {
+    index: 3,
     nodeId: '632:6002',
     step: 'Step 3',
     title: 'Get started',
@@ -60,8 +66,16 @@ const onboardingSteps: OnboardingStep[] = [
 <section
   id="how-it-works"
   data-node-id="632:5945"
-  class="relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
+  data-dark-ambient
+  data-gs-section
+  data-in-viewport="false"
+  data-verify-state="idle"
+  data-steps-state="idle"
+  class="gs-section relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
 >
+  <!-- Shared Dark Starfield & Shooting Star Atmosphere -->
+  <DarkStarfield variant="default" />
+
   <div class="relative mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center gap-[44px] px-5 pb-[28px] pt-[32px] sm:px-8 xl:px-[44px]">
     <!-- Top-Left Ambient Glow -->
     <div
@@ -87,23 +101,32 @@ const onboardingSteps: OnboardingStep[] = [
       data-node-id="632:5946"
       class="relative z-10 flex w-full shrink-0 flex-col items-center gap-[20px]"
     >
-      <!-- 2-Column Feature Row -->
+      <!-- 2-Column Order Verification Row -->
       <div
         data-node-id="632:5952"
+        data-gs-verify-row
         class="flex w-full shrink-0 flex-col items-start"
       >
         <div
           data-node-id="632:5953"
           class="flex w-full shrink-0 flex-col items-stretch gap-[16px] lg:flex-row xl:h-[404.5px] xl:items-center"
         >
-          <!-- Left Checklist Card -->
+          <!-- Left Checklist Card (enters from left + soft radial spotlight) -->
           <div
             data-node-id="632:5954"
-            class="relative flex-1 overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-6 backdrop-blur-[6px] xl:h-full xl:p-0"
+            data-dark-spotlight
+            class="gs-card-left dark-spotlight-card relative flex-1 overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-6 backdrop-blur-[6px] xl:h-full xl:p-0"
           >
+            <!-- Soft interior ambient radial light -->
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -left-16 -top-16 z-0 size-[320px] rounded-full"
+              style="background: radial-gradient(circle, rgba(23, 109, 181, 0.14) 0%, rgba(23, 109, 181, 0) 70%);"
+            />
+
             <div
               data-node-id="632:5956"
-              class="flex flex-col items-start gap-[32px] xl:absolute xl:left-[23px] xl:top-[61.5px] xl:w-[475px]"
+              class="relative z-[1] flex flex-col items-start gap-[32px] xl:absolute xl:left-[23px] xl:top-[61.5px] xl:w-[475px]"
             >
               <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
                 From order verification to completed work.
@@ -114,12 +137,13 @@ const onboardingSteps: OnboardingStep[] = [
                 class="flex w-full shrink-0 flex-col items-start gap-[16px] xl:w-[460px]"
               >
                 {
-                  checklist.map((item) => (
+                  checklist.map((item, idx) => (
                     <li
                       data-node-id={item.nodeId}
-                      class="flex w-full shrink-0 items-start gap-[12px]"
+                      class="gs-check-item flex w-full shrink-0 items-start gap-[12px]"
+                      style={`--check-delay: ${240 + idx * 140}ms;`}
                     >
-                      <span class="relative size-[24px] shrink-0">
+                      <span class="gs-check-icon relative size-[24px] shrink-0">
                         <img
                           src="/assets/icons/mfg-verified.svg"
                           alt=""
@@ -129,7 +153,7 @@ const onboardingSteps: OnboardingStep[] = [
                       </span>
                       <div class="flex min-w-0 flex-1 flex-col items-start gap-[8px] font-ui leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)] xl:w-[424px] xl:flex-none">
                         <p class="w-full text-[16px] font-semibold">{item.title}</p>
-                        <p class="w-full text-[14px] font-medium text-white/85">{item.description}</p>
+                        <p class="gs-check-desc w-full text-[14px] font-medium text-white/85">{item.description}</p>
                       </div>
                     </li>
                   ))
@@ -138,10 +162,10 @@ const onboardingSteps: OnboardingStep[] = [
             </div>
           </div>
 
-          <!-- Right Angled MacBook Card -->
+          <!-- Right Angled MacBook Card (enters from right + subtle depth movement) -->
           <div
             data-node-id="632:5987"
-            class="relative min-h-[300px] flex-1 overflow-hidden rounded-[var(--radius-md)] sm:min-h-[360px] xl:h-full"
+            class="gs-card-right relative min-h-[300px] flex-1 overflow-hidden rounded-[var(--radius-md)] sm:min-h-[360px] xl:h-full"
           >
             <div
               aria-hidden="true"
@@ -159,7 +183,8 @@ const onboardingSteps: OnboardingStep[] = [
 
             <div
               data-node-id="632:5989"
-              class="pointer-events-none absolute inset-0 xl:inset-auto xl:left-[25px] xl:top-[-65.5px] xl:h-[481px] xl:w-[650px]"
+              data-gs-parallax
+              class="gs-macbook-parallax pointer-events-none absolute inset-0 xl:inset-auto xl:left-[25px] xl:top-[-65.5px] xl:h-[481px] xl:w-[650px]"
             >
               <div class="absolute inset-0 overflow-hidden">
                 <img
@@ -177,7 +202,7 @@ const onboardingSteps: OnboardingStep[] = [
       <!-- Section Heading Block -->
       <div
         data-node-id="632:5947"
-        class="flex w-full shrink-0 flex-col items-start"
+        class="gs-heading-reveal flex w-full shrink-0 flex-col items-start"
       >
         <div
           data-node-id="632:5949"
@@ -217,21 +242,31 @@ const onboardingSteps: OnboardingStep[] = [
       See how jewellery moves through production.
     </h3>
 
-    <!-- 3 Onboarding Step Cards -->
+    <!-- 3 Onboarding Step Cards (100ms stagger + sequential blue border illumination + spotlight hover) -->
     <div
       data-node-id="632:5991"
+      data-gs-steps-row
       class="relative z-10 grid w-full shrink-0 grid-cols-1 gap-5 md:grid-cols-3 xl:flex xl:items-start xl:gap-[44px]"
     >
       {
         onboardingSteps.map((item) => (
           <article
             data-node-id={item.nodeId}
-            class="flex min-w-px flex-1 flex-col items-start gap-[12px] overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-[16px] backdrop-blur-[6px]"
+            data-dark-spotlight
+            class:list={[
+              'gs-step-card dark-spotlight-card dark-spotlight-card--lift relative flex min-w-px flex-1 flex-col items-start gap-[12px] overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] p-[16px] backdrop-blur-[6px]',
+              `gs-step-card--${item.index}`,
+            ]}
+            style={`--step-delay: ${(item.index - 1) * 100}ms; --pulse-delay: ${320 + (item.index - 1) * 420}ms;`}
           >
-            <p class="whitespace-nowrap font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+            {/* One-shot sequential thin blue top-border light & subtle inner glow */}
+            <span aria-hidden="true" class="gs-step-border-light pointer-events-none absolute inset-x-0 top-0 z-[1] h-[1px]" />
+            <span aria-hidden="true" class="gs-step-inner-glow pointer-events-none absolute inset-0 z-0" />
+
+            <p class="relative z-[1] whitespace-nowrap font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
               {item.step}
             </p>
-            <div class="flex w-full shrink-0 flex-col items-start gap-[8px]">
+            <div class="relative z-[1] flex w-full shrink-0 flex-col items-start gap-[8px]">
               <h4 class="font-ui text-[20px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
                 {item.title}
               </h4>
@@ -245,3 +280,280 @@ const onboardingSteps: OnboardingStep[] = [
     </div>
   </div>
 </section>
+
+<style>
+  /* Opposite-direction reveals for Order Verification row */
+  @keyframes gs-enter-left {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes gs-enter-right {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes gs-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gs-check-glow {
+    0% {
+      opacity: 0;
+      transform: scale(0.86);
+      filter: drop-shadow(0 0 0 rgba(41, 130, 204, 0));
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 10px rgba(41, 130, 204, 0.85));
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+      filter: drop-shadow(0 0 0 rgba(41, 130, 204, 0));
+    }
+  }
+
+  @keyframes gs-border-sweep {
+    0% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes gs-inner-glow-pulse {
+    0% {
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .gs-section[data-verify-state='pending'] .gs-card-left,
+  .gs-section[data-verify-state='pending'] .gs-card-right,
+  .gs-section[data-verify-state='pending'] .gs-check-item,
+  .gs-section[data-verify-state='pending'] .gs-heading-reveal {
+    opacity: 0;
+  }
+
+  .gs-section[data-verify-state='visible'] .gs-card-left {
+    animation: gs-enter-left 560ms var(--ease-out) 0ms both;
+  }
+
+  .gs-section[data-verify-state='visible'] .gs-card-right {
+    animation: gs-enter-right 580ms var(--ease-out) 80ms both;
+  }
+
+  .gs-section[data-verify-state='visible'] .gs-check-item {
+    animation: gs-fade-up 440ms var(--ease-out) var(--check-delay, 240ms) both;
+  }
+
+  .gs-section[data-verify-state='visible'] .gs-check-icon {
+    animation: gs-check-glow 580ms var(--ease-out) var(--check-delay, 240ms) both;
+  }
+
+  .gs-section[data-verify-state='visible'] .gs-heading-reveal {
+    animation: gs-fade-up 520ms var(--ease-out) 220ms both;
+  }
+
+  /* Getting Started 3-Card Stagger + Sequential Blue Border Activation (plays once) */
+  .gs-section[data-steps-state='pending'] .gs-step-card {
+    opacity: 0;
+  }
+
+  .gs-section[data-steps-state='visible'] .gs-step-card {
+    animation: gs-fade-up 480ms var(--ease-out) var(--step-delay, 0ms) both;
+  }
+
+  .gs-step-border-light {
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(41, 130, 204, 0) 0%,
+      rgba(96, 165, 250, 0.85) 50%,
+      rgba(41, 130, 204, 0) 100%
+    );
+  }
+
+  .gs-step-inner-glow {
+    opacity: 0;
+    background: radial-gradient(
+      85% 65% at 50% 0%,
+      rgba(41, 130, 204, 0.16) 0%,
+      rgba(23, 109, 181, 0) 75%
+    );
+  }
+
+  .gs-section[data-steps-state='visible'] .gs-step-border-light {
+    animation: gs-border-sweep 740ms var(--ease-out) var(--pulse-delay, 320ms) both;
+  }
+
+  .gs-section[data-steps-state='visible'] .gs-step-inner-glow {
+    animation: gs-inner-glow-pulse 780ms var(--ease-out) var(--pulse-delay, 320ms) both;
+  }
+
+  .gs-macbook-parallax {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-section[data-verify-state='visible'] .gs-card-left,
+    .gs-section[data-verify-state='visible'] .gs-card-right,
+    .gs-section[data-verify-state='visible'] .gs-check-item,
+    .gs-section[data-verify-state='visible'] .gs-heading-reveal,
+    .gs-section[data-steps-state='visible'] .gs-step-card {
+      animation: motion-fade-only 200ms ease both;
+    }
+
+    .gs-section[data-verify-state='visible'] .gs-check-icon,
+    .gs-section[data-steps-state='visible'] .gs-step-border-light,
+    .gs-section[data-steps-state='visible'] .gs-step-inner-glow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const initGettingStartedMotion = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-gs-section]');
+
+    sections.forEach((section) => {
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const verifyRow = section.querySelector<HTMLElement>('[data-gs-verify-row]');
+      const stepsRow = section.querySelector<HTMLElement>('[data-gs-steps-row]');
+      const parallaxEl = section.querySelector<HTMLElement>('[data-gs-parallax]');
+      const spotlightCards = section.querySelectorAll<HTMLElement>('[data-dark-spotlight]');
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        spotlightCards.forEach((card) => {
+          card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        section.dataset.verifyState = 'visible';
+        section.dataset.stepsState = 'visible';
+        return;
+      }
+
+      // Pause starfield offscreen
+      const ambientObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            section.dataset.inViewport = entry.isIntersecting ? 'true' : 'false';
+          });
+        },
+        { threshold: 0.05 },
+      );
+      ambientObserver.observe(section);
+
+      // Reveal order verification row once
+      if (verifyRow) {
+        const rect = verifyRow.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+          section.dataset.verifyState = 'visible';
+        } else {
+          section.dataset.verifyState = 'pending';
+          const obs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  section.dataset.verifyState = 'visible';
+                  obs.unobserve(verifyRow);
+                }
+              });
+            },
+            { threshold: 0.2 },
+          );
+          obs.observe(verifyRow);
+        }
+      }
+
+      // Reveal & sequentially activate Step 1 -> Step 3 once
+      if (stepsRow) {
+        const rect = stepsRow.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
+          section.dataset.stepsState = 'visible';
+        } else {
+          section.dataset.stepsState = 'pending';
+          const obs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  section.dataset.stepsState = 'visible';
+                  obs.unobserve(stepsRow);
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          obs.observe(stepsRow);
+        }
+      }
+
+      // Subtle clamped depth movement (±8px) for the angled MacBook on desktop
+      if (parallaxEl) {
+        let rafPending = false;
+        const updateDepth = () => {
+          rafPending = false;
+          if (window.innerWidth < 1280 || section.dataset.inViewport !== 'true') return;
+          const bounds = section.getBoundingClientRect();
+          const progress = Math.max(-1, Math.min(1, (bounds.top + bounds.height * 0.25 - window.innerHeight * 0.5) / window.innerHeight));
+          const offset = Math.round(progress * 8 * 10) / 10;
+          parallaxEl.style.transform = `translate3d(0, ${offset}px, 0)`;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!rafPending && section.dataset.inViewport === 'true') {
+              rafPending = true;
+              window.requestAnimationFrame(updateDepth);
+            }
+          },
+          { passive: true },
+        );
+      }
+    });
+  };
+
+  initGettingStartedMotion();
+</script>

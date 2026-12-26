@@ -1,5 +1,6 @@
 ---
 interface WorkflowStep {
+  key: 'register' | 'review' | 'approve' | 'browse';
   nodeId: string;
   title: string;
   description: string;
@@ -19,6 +20,7 @@ interface FeatureCard {
 
 const steps: WorkflowStep[] = [
   {
+    key: 'register',
     nodeId: '632:6293',
     title: 'Shop registers',
     description: 'New shops sign up by submitting their business details.',
@@ -27,6 +29,7 @@ const steps: WorkflowStep[] = [
     imgWrapperClass: 'h-[208px] w-[138.667px]',
   },
   {
+    key: 'review',
     nodeId: '632:6298',
     title: 'You review',
     description: "You review the shop's details and registration request.",
@@ -35,6 +38,7 @@ const steps: WorkflowStep[] = [
     imgWrapperClass: 'h-[208px] w-[162px]',
   },
   {
+    key: 'approve',
     nodeId: '632:6303',
     title: 'You approve',
     description: 'Approve the shops you want to give access to.',
@@ -44,6 +48,7 @@ const steps: WorkflowStep[] = [
     descClass: 'xl:max-w-[275px]',
   },
   {
+    key: 'browse',
     nodeId: '632:6308',
     title: 'Browse & Order',
     description: 'Approved shops log in, browse collections and place orders.',
@@ -79,7 +84,9 @@ const featureCards: FeatureCard[] = [
 <section
   id="ordering"
   data-node-id="632:6278"
-  class="w-full bg-[var(--color-neutral-white)]"
+  data-b2b-section
+  data-animate-state="idle"
+  class="b2b-section w-full bg-[var(--color-neutral-white)]"
 >
   <div class="mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center gap-[24px] px-5 py-[20px] sm:px-8 xl:px-[44px]">
     <!-- Section Header -->
@@ -89,7 +96,7 @@ const featureCards: FeatureCard[] = [
     >
       <div
         data-node-id="632:6280"
-        class="flex shrink-0 flex-col items-center gap-[10px]"
+        class="b2b-header flex shrink-0 flex-col items-center gap-[10px]"
       >
         <!-- Pill Eyebrow -->
         <div
@@ -143,7 +150,7 @@ const featureCards: FeatureCard[] = [
           <!-- Sub-header -->
           <div
             data-node-id="632:6289"
-            class="flex w-full shrink-0 flex-col items-start gap-[9px]"
+            class="b2b-subheader flex w-full shrink-0 flex-col items-start gap-[9px]"
           >
             <h3 class="font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-black)]">
               Only approved shops can access your collections.
@@ -165,29 +172,59 @@ const featureCards: FeatureCard[] = [
               steps.map((step) => (
                 <div
                   data-node-id={step.nodeId}
-                  class="flex min-w-px flex-1 flex-col items-center gap-[12px]"
+                  class:list={[
+                    'b2b-step flex min-w-px flex-1 flex-col items-center gap-[12px]',
+                    `b2b-step--${step.key}`,
+                  ]}
                 >
-                  <div class:list={['relative shrink-0', step.imgWrapperClass]}>
-                    {step.imgCropped ? (
-                      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                  <div class:list={['b2b-step-visual relative shrink-0', step.imgWrapperClass]}>
+                    {/* Stage 3: Soft blue confirmation pulse behind the approval stamp */}
+                    {step.key === 'approve' && (
+                      <span
+                        aria-hidden="true"
+                        class="b2b-approve-pulse pointer-events-none absolute left-1/2 top-1/2 z-0 size-[168px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                      />
+                    )}
+
+                    <div class="relative z-[1] size-full overflow-hidden rounded-[12px]">
+                      {step.imgCropped ? (
+                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                          <img
+                            src={step.imgSrc}
+                            alt={step.imgAlt}
+                            loading="lazy"
+                            class="absolute left-0 top-0 h-[103.92%] w-full max-w-none"
+                          />
+                        </div>
+                      ) : (
                         <img
                           src={step.imgSrc}
                           alt={step.imgAlt}
                           loading="lazy"
-                          class="absolute left-0 top-0 h-[103.92%] w-full max-w-none"
+                          class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
                         />
-                      </div>
-                    ) : (
-                      <img
-                        src={step.imgSrc}
-                        alt={step.imgAlt}
-                        loading="lazy"
-                        class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                      />
-                    )}
+                      )}
+
+                      {/* Stage 2: Subtle scanning-light sweep across the review scanner */}
+                      {step.key === 'review' && (
+                        <span
+                          aria-hidden="true"
+                          class="b2b-review-scan pointer-events-none absolute inset-x-0 top-0 z-10 h-[36%]"
+                        />
+                      )}
+
+                      {/* Stage 4: Subtle golden shimmer across the jewellery catalogue */}
+                      {step.key === 'browse' && (
+                        <span
+                          aria-hidden="true"
+                          class="b2b-browse-shimmer pointer-events-none absolute inset-y-0 left-[-70%] z-10 w-[55%]"
+                        />
+                      )}
+                    </div>
                   </div>
+
                   <div class="flex w-full shrink-0 flex-col items-start gap-[12px]">
-                    <h4 class="font-sans text-[20px] font-semibold leading-normal tracking-[-0.01em] text-[var(--color-bg-inverse)]">
+                    <h4 class="b2b-step-title font-sans text-[20px] font-semibold leading-normal tracking-[-0.01em] text-[var(--color-bg-inverse)]">
                       {step.title}
                     </h4>
                     <p
@@ -214,7 +251,7 @@ const featureCards: FeatureCard[] = [
               <img
                 src="/assets/vectors/b2b-arrow-2.svg"
                 alt=""
-                class="block size-full max-w-none"
+                class="b2b-arrow b2b-arrow--1 block size-full max-w-none"
               />
             </div>
           </div>
@@ -228,7 +265,7 @@ const featureCards: FeatureCard[] = [
               <img
                 src="/assets/vectors/b2b-arrow-1.svg"
                 alt=""
-                class="block size-full max-w-none"
+                class="b2b-arrow b2b-arrow--2 block size-full max-w-none"
               />
             </div>
           </div>
@@ -242,7 +279,7 @@ const featureCards: FeatureCard[] = [
               <img
                 src="/assets/vectors/b2b-arrow-1.svg"
                 alt=""
-                class="block size-full max-w-none"
+                class="b2b-arrow b2b-arrow--3 block size-full max-w-none"
               />
             </div>
           </div>
@@ -285,3 +322,274 @@ const featureCards: FeatureCard[] = [
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes b2b-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes b2b-scale-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes b2b-arrow-draw {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes b2b-scan-sweep {
+    0% {
+      opacity: 0;
+      transform: translateY(-60%);
+    }
+    20% {
+      opacity: 0.7;
+    }
+    80% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(290%);
+    }
+  }
+
+  @keyframes b2b-blue-pulse {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.76);
+    }
+    35% {
+      opacity: 0.34;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+  }
+
+  @keyframes b2b-gold-shimmer {
+    0% {
+      opacity: 0;
+      transform: translateX(0) skewX(-22deg);
+    }
+    20% {
+      opacity: 0.65;
+    }
+    80% {
+      opacity: 0.65;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(340%) skewX(-22deg);
+    }
+  }
+
+  /* Initial hidden state only once JS arms the scroll observer */
+  .b2b-section[data-animate-state='pending'] .b2b-header,
+  .b2b-section[data-animate-state='pending'] .b2b-subheader,
+  .b2b-section[data-animate-state='pending'] .b2b-step,
+  .b2b-section[data-animate-state='pending'] .b2b-arrow {
+    opacity: 0;
+  }
+
+  .b2b-section[data-animate-state='pending'] .b2b-arrow {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Coordinated ~2.8s scroll-triggered sequence (plays once) */
+  .b2b-section[data-animate-state='visible'] .b2b-header {
+    animation: b2b-fade-up 500ms var(--ease-out) 0ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-subheader {
+    animation: b2b-fade-up 480ms var(--ease-out) 120ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-step--register {
+    animation: b2b-fade-up 520ms var(--ease-out) 260ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-arrow--1 {
+    animation: b2b-arrow-draw 480ms var(--ease-out) 580ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-step--review {
+    animation: b2b-fade-up 480ms var(--ease-out) 860ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-review-scan {
+    background: linear-gradient(
+      180deg,
+      rgba(41, 130, 204, 0) 0%,
+      rgba(41, 130, 204, 0.24) 48%,
+      rgba(255, 255, 255, 0.55) 52%,
+      rgba(41, 130, 204, 0) 100%
+    );
+    animation: b2b-scan-sweep 660ms var(--ease-out) 1040ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-arrow--2 {
+    animation: b2b-arrow-draw 480ms var(--ease-out) 1240ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-step--approve {
+    animation: b2b-fade-up 480ms var(--ease-out) 1520ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-approve-pulse {
+    background: radial-gradient(
+      circle,
+      rgba(23, 109, 181, 0.45) 0%,
+      rgba(41, 130, 204, 0.16) 52%,
+      rgba(23, 109, 181, 0) 74%
+    );
+    animation: b2b-blue-pulse 700ms var(--ease-out) 1720ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-arrow--3 {
+    animation: b2b-arrow-draw 480ms var(--ease-out) 1880ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-step--browse {
+    animation: b2b-scale-in 520ms var(--ease-out) 2140ms both;
+  }
+
+  .b2b-section[data-animate-state='visible'] .b2b-browse-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(201, 162, 74, 0) 0%,
+      rgba(201, 162, 74, 0.32) 45%,
+      rgba(255, 248, 220, 0.55) 55%,
+      rgba(201, 162, 74, 0) 100%
+    );
+    animation: b2b-gold-shimmer 680ms var(--ease-out) 2320ms both;
+  }
+
+  .b2b-review-scan,
+  .b2b-approve-pulse,
+  .b2b-browse-shimmer {
+    opacity: 0;
+  }
+
+  /* Pointer-gated hover micro-interactions (named properties only) */
+  .b2b-step-visual {
+    transition:
+      transform 220ms var(--ease-out),
+      filter 220ms var(--ease-out);
+  }
+
+  .b2b-step-title {
+    transition: color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .b2b-step:hover .b2b-step-visual {
+      transform: translateY(-6px) scale(1.04);
+      filter: drop-shadow(0 12px 20px rgba(11, 37, 64, 0.14));
+    }
+
+    .b2b-step:hover .b2b-step-title {
+      color: var(--color-bg-brand);
+    }
+  }
+
+  /* Reduced motion: drop positional movement, arrow draws & effect sweeps; keep gentle opacity fade */
+  @media (prefers-reduced-motion: reduce) {
+    .b2b-section[data-animate-state='pending'] .b2b-arrow {
+      clip-path: none;
+    }
+
+    .b2b-section[data-animate-state='visible'] .b2b-header,
+    .b2b-section[data-animate-state='visible'] .b2b-subheader,
+    .b2b-section[data-animate-state='visible'] .b2b-step,
+    .b2b-section[data-animate-state='visible'] .b2b-arrow {
+      animation: motion-fade-only 200ms ease both;
+    }
+
+    .b2b-section[data-animate-state='visible'] .b2b-review-scan,
+    .b2b-section[data-animate-state='visible'] .b2b-approve-pulse,
+    .b2b-section[data-animate-state='visible'] .b2b-browse-shimmer {
+      animation: none;
+      display: none;
+    }
+
+    .b2b-step-visual {
+      transition: filter 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .b2b-step:hover .b2b-step-visual {
+        transform: none;
+      }
+    }
+  }
+</style>
+
+<script>
+  const initB2BWorkflowMotion = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-b2b-section]');
+
+    sections.forEach((section) => {
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        section.dataset.animateState = 'visible';
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        section.dataset.animateState = 'visible';
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+        section.dataset.animateState = 'visible';
+        return;
+      }
+
+      section.dataset.animateState = 'pending';
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              section.dataset.animateState = 'visible';
+              observer.unobserve(section);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+
+      observer.observe(section);
+    });
+  };
+
+  initB2BWorkflowMotion();
+</script>
