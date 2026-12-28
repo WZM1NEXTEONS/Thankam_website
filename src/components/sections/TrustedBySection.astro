@@ -81,6 +81,13 @@ const logos: LogoItem[] = [
     wrapperClass: 'size-[33px]',
     imgClass: 'absolute inset-0 size-full max-w-none object-cover',
   },
+  {
+    nodeId: 'custom:manappuram',
+    src: '/assets/logos/logo-10.png',
+    alt: 'Manappuram',
+    wrapperClass: 'size-[38px]',
+    imgClass: 'absolute inset-0 size-full max-w-none object-contain',
+  },
 ];
 ---
 
@@ -200,14 +207,14 @@ const logos: LogoItem[] = [
     );
   }
 
-  /* ~40px/sec: mobile track (~1051px / 26s = 40.4px/s), desktop track (~1451px / 36s = 40.3px/s) */
+  /* ~40px/sec: mobile track (~1123px / 28s = 40.1px/s), desktop track (~1563px / 39s = 40.1px/s) */
   .trusted-marquee-group {
     gap: 56px;
     padding-right: 56px;
   }
 
   .trusted-marquee-track {
-    animation: trusted-marquee 26s linear infinite;
+    animation: trusted-marquee 28s linear infinite;
     will-change: transform;
   }
 
@@ -218,7 +225,7 @@ const logos: LogoItem[] = [
     }
 
     .trusted-marquee-track {
-      animation-duration: 36s;
+      animation-duration: 39s;
     }
   }
 

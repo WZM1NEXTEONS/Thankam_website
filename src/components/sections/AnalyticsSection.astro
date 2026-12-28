@@ -1,10 +1,105 @@
 ---
 import DarkStarfield from '@components/ui/DarkStarfield.astro';
+
+interface AnalyticsCard {
+  nodeId: string;
+  innerNodeId: string;
+  iconNodeId: string;
+  textNodeId: string;
+  titleNodeId: string;
+  descNodeId: string;
+  title: string;
+  description: string;
+  radiusClass: string;
+  desktopPosClass: string;
+  revealDelay: string;
+}
+
+const analyticsCards: AnalyticsCard[] = [
+  {
+    nodeId: '707:3193',
+    innerNodeId: '707:3194',
+    iconNodeId: '707:3195',
+    textNodeId: '707:3196',
+    titleNodeId: '707:3197',
+    descNodeId: '707:3198',
+    title: 'Sales & Revenue',
+    description: 'Understand your sales performance.',
+    radiusClass: 'rounded-bl-[32px] rounded-tl-[32px] rounded-tr-[32px]',
+    desktopPosClass: 'xl:left-[134px] xl:top-[379.5px]',
+    revealDelay: '260ms',
+  },
+  {
+    nodeId: '707:3199',
+    innerNodeId: '707:3200',
+    iconNodeId: '707:3201',
+    textNodeId: '707:3202',
+    titleNodeId: '707:3203',
+    descNodeId: '707:3204',
+    title: 'Employee Performance',
+    description: 'See work handled by your employees.',
+    radiusClass: 'rounded-br-[32px] rounded-tl-[32px] rounded-tr-[32px]',
+    desktopPosClass: 'xl:left-[980px] xl:top-[297.5px]',
+    revealDelay: '320ms',
+  },
+  {
+    nodeId: '707:3205',
+    innerNodeId: '707:3206',
+    iconNodeId: '707:3207',
+    textNodeId: '707:3208',
+    titleNodeId: '707:3209',
+    descNodeId: '707:3210',
+    title: 'Production Reports',
+    description: 'Monitor production progress and losses.',
+    radiusClass: 'rounded-bl-[32px] rounded-tl-[32px] rounded-tr-[32px]',
+    desktopPosClass: 'xl:left-[112px] xl:top-[863.5px]',
+    revealDelay: '380ms',
+  },
+  {
+    nodeId: '707:3187',
+    innerNodeId: '707:3188',
+    iconNodeId: '707:3189',
+    textNodeId: '707:3190',
+    titleNodeId: '707:3191',
+    descNodeId: '707:3192',
+    title: 'Shop-wise Reports',
+    description: 'See work handled by your employees.',
+    radiusClass: 'rounded-br-[32px] rounded-tl-[32px] rounded-tr-[32px]',
+    desktopPosClass: 'xl:left-[1059px] xl:top-[885.5px]',
+    revealDelay: '440ms',
+  },
+  {
+    nodeId: '707:3174',
+    innerNodeId: '707:3175',
+    iconNodeId: '707:3176',
+    textNodeId: '707:3177',
+    titleNodeId: '707:3178',
+    descNodeId: '707:3179',
+    title: 'Order Reports',
+    description: 'Track pending, completed and delayed orders.',
+    radiusClass: 'rounded-bl-[32px] rounded-br-[32px] rounded-tl-[32px]',
+    desktopPosClass: 'xl:left-[62px] xl:top-[1228.5px]',
+    revealDelay: '500ms',
+  },
+  {
+    nodeId: '707:3180',
+    innerNodeId: '707:3181',
+    iconNodeId: '707:3182',
+    textNodeId: '707:3183',
+    titleNodeId: '707:3184',
+    descNodeId: '707:3185',
+    title: 'Gold Weight',
+    description: 'Monitor order quantities and gold weights.',
+    radiusClass: 'rounded-bl-[32px] rounded-br-[32px] rounded-tl-[32px]',
+    desktopPosClass: 'xl:left-[947px] xl:top-[1318.5px]',
+    revealDelay: '560ms',
+  },
+];
 ---
 
 <section
   id="analytics"
-  data-node-id="632:6545"
+  data-node-id="707:3167"
   data-dark-ambient
   data-analytics-section
   data-in-viewport="false"
@@ -14,90 +109,124 @@ import DarkStarfield from '@components/ui/DarkStarfield.astro';
   <!-- Shared Dark Starfield & Shooting Star Atmosphere (alt constellation for seamless continuity) -->
   <DarkStarfield variant="alt" />
 
-  <div class="relative z-10 mx-auto flex w-full max-w-[var(--container-max)] flex-col items-center px-5 pb-[28px] pt-[80px] sm:px-8 xl:px-[44px]">
+  <div class="relative z-10 mx-auto w-full max-w-[var(--container-max)] px-5 pb-[56px] pt-[64px] sm:px-8 xl:h-[1485px] xl:px-0 xl:py-0">
+    <!-- Soft radial spotlight & slow blue-white light sweep strictly behind the laptop -->
     <div
-      data-node-id="632:6546"
-      class="flex w-full flex-col items-center gap-[32px]"
+      aria-hidden="true"
+      class="analytics-spotlight pointer-events-none absolute left-1/2 top-[56%] z-0 h-[560px] w-[920px] -translate-x-1/2 -translate-y-1/2 rounded-full xl:top-[60%] xl:h-[680px] xl:w-[1040px]"
+    />
+    <div
+      aria-hidden="true"
+      class="analytics-light-sweep pointer-events-none absolute inset-y-0 left-[-45%] z-0 hidden w-[42%] md:block"
+    />
+
+    <!-- Section Header -->
+    <div
+      data-node-id="707:3168"
+      class="relative z-20 flex w-full flex-col items-center xl:absolute xl:left-[44px] xl:right-[44px] xl:top-[79.5px] xl:w-auto"
     >
-      <!-- Section Header -->
       <div
-        data-node-id="632:6547"
-        class="flex w-full shrink-0 flex-col items-center"
+        data-node-id="707:3169"
+        class="flex w-full shrink-0 flex-col items-center gap-[12px]"
       >
         <div
-          data-node-id="632:6549"
-          class="flex w-full shrink-0 flex-col items-center gap-[12px]"
+          data-node-id="707:3170"
+          class="analytics-reveal flex h-[36px] min-w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)] px-[16px]"
+          style="--reveal-delay: 0ms;"
         >
-          <div
-            data-node-id="632:6613"
-            class="analytics-reveal flex h-[36px] w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)]"
-            style="--reveal-delay: 0ms;"
-          >
-            <p
-              data-node-id="632:6614"
-              class="whitespace-nowrap font-sans text-[14px] font-medium leading-[20px] tracking-[-0.006em] text-[var(--color-neutral-white)]"
-            >
-              Manufacturing Management
-            </p>
-          </div>
-
-          <h2
-            data-node-id="632:6550"
-            class="analytics-reveal max-w-[594px] break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text text-center font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[594px] xl:text-[60px] xl:leading-[76px]"
-            style="--reveal-delay: 80ms;"
-          >
-            Know how your business is doing
-          </h2>
-
           <p
-            data-node-id="632:6551"
-            class="analytics-reveal break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
-            style="--reveal-delay: 160ms;"
+            data-node-id="707:3171"
+            class="whitespace-nowrap font-sans text-[14px] font-medium leading-[20px] tracking-[-0.006em] text-[var(--color-neutral-white)]"
           >
-            Revenue, sales, orders, production, employee and shop-wise reports in one dashboard.
+            Business Analytics &amp; Reports
           </p>
         </div>
-      </div>
 
-      <!-- Dashboard Showcase Frame (20px cinematic upward entrance; sharp & stationary once settled) -->
-      <div
-        data-node-id="632:6587"
-        class="analytics-macbook relative aspect-[1352/633] w-full shrink-0 overflow-hidden rounded-[var(--radius-md)] xl:aspect-auto xl:h-[633px]"
-      >
-        <!-- Soft radial spotlight & slow blue-white light sweep strictly behind the laptop -->
-        <div
-          aria-hidden="true"
-          class="analytics-spotlight pointer-events-none absolute left-1/2 top-[48%] z-0 h-[520px] w-[840px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        />
-        <div
-          aria-hidden="true"
-          class="analytics-light-sweep pointer-events-none absolute inset-y-0 left-[-45%] z-0 hidden w-[42%] md:block"
-        />
-
-        <!-- Original Sharp Stationary Dashboard Mockup -->
-        <div class="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[var(--radius-md)]">
-          <img
-            src="/assets/images/analytics-dashboard.png"
-            alt="Thankam analytics dashboard displaying revenue, sales, orders, and shop-wise reports"
-            loading="lazy"
-            class="absolute left-[6.08%] top-[-27.42%] h-[150.4%] w-[93.89%] max-w-none"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          data-node-id="632:6588"
-          class="pointer-events-none absolute right-[-127px] top-[-209px] z-[2] size-[380px]"
+        <h2
+          data-node-id="707:3172"
+          class="analytics-reveal max-w-[1050px] break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text text-center font-sans text-4xl font-bold leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[1050px] xl:text-[60px] xl:leading-[76px]"
+          style="--reveal-delay: 80ms;"
         >
-          <div class="absolute inset-[-29.47%]">
-            <img
-              src="/assets/vectors/getting-started-glow-card.svg"
-              alt=""
-              class="block size-full max-w-none"
-            />
-          </div>
-        </div>
+          Know how your business is doing.
+        </h2>
+
+        <p
+          data-node-id="707:3173"
+          class="analytics-reveal break-words text-center font-sans text-[length:var(--text-md-size)] font-semibold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
+          style="--reveal-delay: 160ms;"
+        >
+          See your sales, orders, production and team performance in one place.
+        </p>
       </div>
+    </div>
+
+    <!-- Centerpiece MacBook Pro Holding By Hand Mockup (20px cinematic upward entrance; sharp & stationary once settled) -->
+    <div
+      data-node-id="707:3186"
+      class="analytics-macbook relative z-10 mx-auto mt-[32px] aspect-[1466/1077.168] w-full max-w-[780px] overflow-hidden xl:absolute xl:left-[297px] xl:top-[407.5px] xl:mx-0 xl:mt-0 xl:aspect-auto xl:h-[1077.168px] xl:w-[1466px] xl:max-w-none"
+    >
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          src="/assets/images/analytics-macbook-hand.png"
+          alt="Thankam analytics dashboard displayed on a MacBook Pro held in hand"
+          loading="lazy"
+          class="absolute left-[-22.34%] top-[-11.02%] h-[111.02%] w-[122.34%] max-w-none"
+        />
+      </div>
+    </div>
+
+    <!-- 6 Glassmorphic Analytics Feature Cards (grid on mobile/tablet; exact floating positions on desktop) -->
+    <div class="relative z-20 mt-[24px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 xl:contents">
+      {
+        analyticsCards.map((card) => (
+          <article
+            data-node-id={card.nodeId}
+            class:list={[
+              'analytics-reveal analytics-glass-card relative flex flex-col items-start justify-center overflow-hidden bg-[#18181847] px-[16px] py-[12px] xl:absolute xl:z-20',
+              card.radiusClass,
+              card.desktopPosClass,
+            ]}
+            style={`--reveal-delay: ${card.revealDelay};`}
+          >
+            <div
+              data-node-id={card.innerNodeId}
+              class="flex shrink-0 flex-col items-start gap-[12px]"
+            >
+              <div
+                data-node-id={card.iconNodeId}
+                class="relative size-[32px] shrink-0"
+              >
+                <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                  <img
+                    src="/assets/icons/analytics-card-icon.png"
+                    alt=""
+                    loading="lazy"
+                    class="absolute left-[-15.38%] top-[-20.83%] h-[141.67%] w-[130.77%] max-w-none"
+                  />
+                </div>
+              </div>
+
+              <div
+                data-node-id={card.textNodeId}
+                class="flex shrink-0 flex-col items-start gap-[10px] leading-normal tracking-[-0.02em]"
+              >
+                <h3
+                  data-node-id={card.titleNodeId}
+                  class="font-ui text-[20px] font-semibold text-[var(--color-brand-bright)] xl:whitespace-nowrap"
+                >
+                  {card.title}
+                </h3>
+                <p
+                  data-node-id={card.descNodeId}
+                  class="font-ui text-[16px] font-medium text-[var(--color-neutral-white)] xl:whitespace-nowrap"
+                >
+                  {card.description}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -156,6 +285,27 @@ import DarkStarfield from '@components/ui/DarkStarfield.astro';
     }
   }
 
+  .analytics-glass-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .analytics-glass-card:hover {
+      border-color: rgba(41, 130, 204, 0.45);
+      background-color: rgba(24, 24, 24, 0.52);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
   .analytics-section[data-animate-state='pending'] .analytics-reveal,
   .analytics-section[data-animate-state='pending'] .analytics-macbook {
     opacity: 0;
@@ -166,7 +316,7 @@ import DarkStarfield from '@components/ui/DarkStarfield.astro';
   }
 
   .analytics-section[data-animate-state='visible'] .analytics-macbook {
-    animation: analytics-macbook-up 680ms var(--ease-out) 220ms both;
+    animation: analytics-macbook-up 680ms var(--ease-out) 200ms both;
   }
 
   .analytics-spotlight {

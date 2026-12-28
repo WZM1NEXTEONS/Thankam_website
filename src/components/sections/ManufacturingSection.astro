@@ -1,22 +1,20 @@
 ---
 interface ChecklistItem {
-  nodeId: string;
   title: string;
-  description: string;
 }
 
 interface StageItem {
   index: number;
-  nodeId: string;
   label: string;
   imgSrc: string;
   imgAlt: string;
-  boxClass: string;
-  imgClass: string;
+  type: 'cropped' | 'clean';
+  boxClass?: string;
+  imgClass?: string;
 }
 
 interface MetricCard {
-  nodeId: string;
+  id: 'transfers' | 'delay' | 'loss';
   title: string;
   description: string;
 }
@@ -32,71 +30,74 @@ interface StarParticle {
 }
 
 const checklist: ChecklistItem[] = [
-  {
-    nodeId: '632:6360',
-    title: 'Verify orders before work starts',
-    description: 'Check customer requirements before sending work to production.',
-  },
-  {
-    nodeId: '632:6367',
-    title: 'Assign work to employees',
-    description: 'Send work to the appropriate production team.',
-  },
-  {
-    nodeId: '632:6374',
-    title: 'Track production progress',
-    description: 'See current stages and completed work.',
-  },
-  {
-    nodeId: '632:6381',
-    title: 'Monitor delays and losses',
-    description: 'Identify where production needs attention.',
-  },
+  { title: 'Verify incoming orders' },
+  { title: 'Assign work to Specialists' },
+  { title: 'Track production stages' },
+  { title: 'Monitor delays and losses' },
 ];
 
 const stages: StageItem[] = [
   {
     index: 1,
-    nodeId: '632:6393',
     label: 'Order verified',
     imgSrc: '/assets/images/mfg-step-verified.png',
     imgAlt: 'Order verified icon',
+    type: 'cropped',
     boxClass: 'left-[calc(50%-0.35px)] top-[calc(50%+0.83px)] h-[35px] w-[29.294px]',
     imgClass: 'left-[-42.73%] top-[-20.68%] h-[152.55%] w-[182.27%]',
   },
   {
     index: 2,
-    nodeId: '632:6397',
-    label: 'Work assigned',
-    imgSrc: '/assets/images/mfg-step-assigned.png',
-    imgAlt: 'Work assigned icon',
-    boxClass: 'left-[calc(50%-0.07px)] top-1/2 h-[32px] w-[34.667px]',
-    imgClass: 'left-[-15.38%] top-[-20.83%] h-[141.67%] w-[130.77%]',
+    label: 'CAD design',
+    imgSrc: '/assets/images/mfg-step-cad.png',
+    imgAlt: 'CAD design icon',
+    type: 'clean',
   },
   {
     index: 3,
-    nodeId: '632:6401',
-    label: 'Production stages',
+    label: 'CAM',
+    imgSrc: '/assets/images/mfg-step-cam.png',
+    imgAlt: 'CAM icon',
+    type: 'clean',
+  },
+  {
+    index: 4,
+    label: 'Casting',
+    imgSrc: '/assets/images/mfg-step-casting.png',
+    imgAlt: 'Casting icon',
+    type: 'clean',
+  },
+  {
+    index: 5,
+    label: 'Karigar work',
+    imgSrc: '/assets/images/mfg-step-karigar.png',
+    imgAlt: 'Karigar work icon',
+    type: 'clean',
+  },
+  {
+    index: 6,
+    label: 'Finishing',
     imgSrc: '/assets/images/mfg-step-stages.png',
-    imgAlt: 'Production stages icon',
+    imgAlt: 'Finishing icon',
+    type: 'cropped',
     boxClass: 'left-[calc(50%+0.36px)] top-1/2 h-[32px] w-[34.722px]',
     imgClass: 'left-[-16.42%] top-[-22.07%] h-[144.14%] w-[132.84%]',
   },
   {
-    index: 4,
-    nodeId: '632:6405',
-    label: 'Work completed',
+    index: 7,
+    label: 'Quality check',
     imgSrc: '/assets/images/mfg-step-verified.png',
-    imgAlt: 'Work completed icon',
+    imgAlt: 'Quality check icon',
+    type: 'cropped',
     boxClass: 'left-[calc(50%-0.35px)] top-[calc(50%+0.83px)] h-[35px] w-[29.294px]',
     imgClass: 'left-[-42.73%] top-[-20.68%] h-[152.55%] w-[182.27%]',
   },
   {
-    index: 5,
-    nodeId: '632:6409',
-    label: 'Delivery',
+    index: 8,
+    label: 'Ready for delivery',
     imgSrc: '/assets/images/mfg-step-delivery.png',
-    imgAlt: 'Delivery icon',
+    imgAlt: 'Ready for delivery icon',
+    type: 'cropped',
     boxClass: 'left-[calc(50%+0.4px)] top-[calc(50%+0.5px)] h-[35px] w-[39.2px]',
     imgClass: 'left-[-28.57%] top-[-38%] h-[176%] w-[157.14%]',
   },
@@ -104,27 +105,20 @@ const stages: StageItem[] = [
 
 const metricCards: MetricCard[] = [
   {
-    nodeId: '632:6414',
+    id: 'transfers',
     title: 'Stage Transfers',
     description: 'Move work from one production stage to the next.',
   },
   {
-    nodeId: '632:6417',
+    id: 'delay',
     title: 'Delay Tracking',
     description: 'Identify orders that are taking longer than expected.',
   },
   {
-    nodeId: '632:6420',
+    id: 'loss',
     title: 'Loss Monitoring',
     description: 'Monitor losses during production.',
   },
-];
-
-const stageLineLefts = [
-  { index: 1, nodeId: '632:6431', left: 'left-[197px]' },
-  { index: 2, nodeId: '632:6432', left: 'left-[470px]' },
-  { index: 3, nodeId: '632:6433', left: 'left-[750px]' },
-  { index: 4, nodeId: '632:6434', left: 'left-[1031px]' },
 ];
 
 const stars: StarParticle[] = [
@@ -154,19 +148,19 @@ const stars: StarParticle[] = [
 
 <section
   id="manufacturing"
-  data-node-id="632:6347"
+  data-node-id="715:3359"
   data-mfg-section
   data-animate-state="idle"
   data-in-viewport="false"
   data-pipeline-active="false"
   class="mfg-section relative w-full overflow-hidden bg-[var(--color-surface-dark)]"
 >
-  <!-- Layer 0: Atmospheric Starfield, Shooting Stars & Soft MacBook Glow -->
+  <!-- Layer 0: Atmospheric Starfield, Shooting Stars & Soft Ambient Glow -->
   <div aria-hidden="true" class="mfg-atmosphere pointer-events-none absolute inset-0 z-0 overflow-hidden">
-    <!-- Subtle navy-blue ambient glow behind MacBook -->
+    <!-- Soft navy-blue ambient glow behind the iPad showcase -->
     <div
-      class="absolute left-1/2 top-[160px] h-[540px] w-[760px] -translate-x-1/2 rounded-full xl:left-[520px] xl:translate-x-0"
-      style="background: radial-gradient(50% 50% at 50% 50%, rgba(23, 109, 181, 0.16) 0%, rgba(0, 37, 74, 0.08) 48%, rgba(17, 17, 17, 0) 76%);"
+      class="absolute left-1/2 top-[200px] h-[640px] w-[860px] -translate-x-1/2 rounded-full xl:left-[480px] xl:top-[90px] xl:translate-x-0"
+      style="background: radial-gradient(50% 50% at 50% 50%, rgba(23, 109, 181, 0.24) 0%, rgba(12, 62, 114, 0.12) 45%, rgba(17, 17, 17, 0) 74%);"
     />
 
     <!-- Scattered white & pale-blue twinkling stars -->
@@ -188,153 +182,242 @@ const stars: StarParticle[] = [
     <span class="mfg-shooting-star mfg-shooting-star--2 hidden md:block" />
   </div>
 
-  <div class="relative mx-auto w-full max-w-[var(--container-max)] px-5 py-10 sm:px-8 xl:min-h-[1345px] xl:px-0 xl:py-0">
-    <!-- Desktop Exact MacBook Showcase (20px entrance + clamped scroll depth) -->
-    <div
-      data-node-id="632:6348"
-      class="mfg-macbook-enter pointer-events-none absolute left-[342px] top-[234px] z-[1] hidden h-[756px] w-[1265.266px] xl:block"
-    >
-      <div data-mfg-parallax class="mfg-macbook-parallax absolute inset-0 overflow-hidden">
-        <img
-          src="/assets/images/mfg-macbook.png"
-          alt="Thankam manufacturing dashboard displayed on a MacBook Pro"
-          loading="lazy"
-          class="absolute left-[-1.99%] top-[-52.84%] h-[152.84%] w-[121.76%] max-w-none"
-        />
-      </div>
-    </div>
-
-    <!-- Header Block -->
-    <div
-      data-node-id="632:6349"
-      class="mfg-reveal relative z-10 flex flex-col items-start xl:absolute xl:left-[44px] xl:right-[44px] xl:top-[32px]"
-      style="--reveal-delay: 0ms;"
-    >
-      <div
-        data-node-id="632:6350"
-        class="flex w-full shrink-0 flex-col items-start gap-[10px]"
-      >
-        <!-- Dark Pill Eyebrow -->
+  <div class="relative z-10 mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-[56px] px-5 py-[56px] sm:px-8 xl:gap-[64px] xl:px-[44px] xl:py-[64px]">
+    <!-- Top Row: Left Copy + Checklist & Right iPad Department Order Details Showcase -->
+    <div class="flex w-full flex-col items-start justify-between gap-[40px] lg:flex-row lg:items-center xl:gap-[48px]">
+      <!-- Left Content Column -->
+      <div class="flex w-full flex-col items-start gap-[28px] lg:w-[44%] xl:w-[548px] xl:shrink-0">
+        <!-- Pill + Heading + Description -->
         <div
-          data-node-id="632:6351"
-          class="flex h-[36px] w-[210px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)]"
+          class="mfg-reveal flex w-full flex-col items-start gap-[14px]"
+          style="--reveal-delay: 0ms;"
         >
-          <p
-            data-node-id="632:6352"
-            class="whitespace-nowrap font-sans text-[14px] font-medium leading-[20px] tracking-[-0.006em] text-[var(--color-neutral-white)]"
-          >
-            Manufacturing Management
-          </p>
-        </div>
+          <div class="flex h-[36px] shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-dark-pill)] px-[18px]">
+            <p class="whitespace-nowrap font-sans text-[14px] font-medium leading-[20px] tracking-[-0.006em] text-[var(--color-neutral-white)]">
+              Manufacturing Management
+            </p>
+          </div>
 
-        <!-- Heading & Subheading -->
-        <div
-          data-node-id="632:6353"
-          class="flex w-full max-w-[721px] shrink-0 flex-col items-start gap-[12px] font-sans font-semibold"
-        >
-          <h2
-            data-node-id="632:6354"
-            class="w-full max-w-[850px] break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[68.269%] bg-clip-text text-4xl leading-[1.2] tracking-[-0.01em] text-transparent sm:text-5xl xl:w-[850px] xl:text-[52px] xl:leading-[68px]"
-          >
-            See where every order is in production
+          <h2 class="w-full break-words bg-gradient-to-r from-white from-[44.453%] to-[#999999] to-[74%] bg-clip-text font-sans text-4xl font-bold leading-[1.18] tracking-[-0.015em] text-transparent sm:text-5xl xl:text-[52px] xl:leading-[64px]">
+            Manage every stage of jewellery production
           </h2>
-          <p
-            data-node-id="632:6355"
-            class="w-full break-words text-[length:var(--text-md-size)] leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)]"
-          >
-            Check the order, give it to the right person and follow each stage. Spot delays and record losses before they pile up.
+
+          <p class="max-w-[500px] break-words font-ui text-[15px] font-medium leading-[1.55] tracking-[-0.015em] text-white/85 sm:text-[16px]">
+            Review orders, assign work to your production team, track each stage and identify delays and losses before they become bigger problems
           </p>
+        </div>
+
+        <!-- 4 Single-Line Checklist Items -->
+        <ul class="flex w-full flex-col items-start gap-[20px]">
+          {
+            checklist.map((item, idx) => (
+              <li
+                class="mfg-reveal flex w-full items-center gap-[12px]"
+                style={`--reveal-delay: ${140 + idx * 65}ms;`}
+              >
+                <span class="relative size-[24px] shrink-0">
+                  <img
+                    src="/assets/icons/mfg-verified.svg"
+                    alt=""
+                    aria-hidden="true"
+                    class="absolute inset-0 block size-full max-w-none"
+                  />
+                </span>
+                <span class="font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+                  {item.title}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Right iPad Pro Showcase (20px entrance + clamped subtle scroll depth) -->
+      <div class="mfg-macbook-enter relative w-full lg:w-[54%] xl:w-[730px] xl:shrink-0">
+        <div
+          data-mfg-parallax
+          class="mfg-macbook-parallax relative w-full rounded-[26px] border border-white/25 bg-[#0b0d10] p-[12px] shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_60px_rgba(23,109,181,0.18)] sm:rounded-[32px] sm:p-[18px]"
+        >
+          <!-- iPad Inner Screen -->
+          <div class="relative flex w-full flex-col gap-[14px] overflow-hidden rounded-[14px] bg-[#f8fafc] p-[14px] text-[#0f172a] sm:gap-[18px] sm:rounded-[18px] sm:p-[24px]">
+            <!-- Top-right mini status pill -->
+            <div class="flex items-center justify-end">
+              <div class="flex h-[18px] w-[30px] items-center justify-end rounded-full border border-[#e2e8f0] bg-white px-[3px]">
+                <span class="size-[10px] rounded-full bg-[#94a3b8]" />
+              </div>
+            </div>
+
+            <!-- Breadcrumb + Title + Refresh -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-col gap-[3px]">
+                <div class="flex items-center gap-[6px] font-ui text-[10px] font-medium text-[#64748b] sm:text-[11px]">
+                  <span>Work Table</span>
+                  <span aria-hidden="true">&rsaquo;</span>
+                  <span class="font-semibold text-[#334155]">Department Order Details</span>
+                </div>
+                <p class="font-sans text-[16px] font-bold tracking-[-0.01em] text-[#0f172a] sm:text-[18px]">
+                  Department Order Details
+                </p>
+              </div>
+
+              <div class="flex items-center gap-[5px] rounded-[6px] border border-[#dbeafe] bg-white px-[10px] py-[5px] font-ui text-[11px] font-semibold text-[#2563eb] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13.5 8a5.5 5.5 0 1 1-1.3-3.55M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Refresh</span>
+              </div>
+            </div>
+
+            <!-- 4 KPI Stat Cards -->
+            <div class="grid grid-cols-2 gap-[8px] sm:grid-cols-4 sm:gap-[12px]">
+              <!-- Active Card: Batch -->
+              <div class="flex flex-col justify-between gap-[6px] rounded-[10px] border-[1.5px] border-[#3b82f6] bg-[#eff6ff]/70 p-[10px] shadow-[0_2px_8px_rgba(59,130,246,0.12)] sm:p-[12px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-ui text-[10px] font-semibold text-[#2563eb]">Batch</span>
+                  <span class="flex size-[20px] items-center justify-center rounded-full bg-[#2563eb] text-white">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5 8 2.5Zm0 6 5.5-3M2.5 8.5 8 11.5l5.5-3M2.5 11.5 8 14.5l5.5-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="font-sans text-[18px] font-bold leading-none text-[#0f172a]">3</p>
+                <p class="truncate font-ui text-[8.5px] font-medium text-[#64748b]">Department Batch Count</p>
+              </div>
+
+              <!-- Card 2: Tree/Bag -->
+              <div class="flex flex-col justify-between gap-[6px] rounded-[10px] border border-[#e2e8f0] bg-white p-[10px] sm:p-[12px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-ui text-[10px] font-semibold text-[#334155]">Tree/Bag</span>
+                  <span class="flex size-[20px] items-center justify-center rounded-full bg-[#fef9c3] text-[#ca8a04]">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="3" y="4.5" width="10" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M5.5 4.5V3.5a2.5 2.5 0 0 1 5 0v1" stroke="currentColor" stroke-width="1.4" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="font-sans text-[18px] font-bold leading-none text-[#0f172a]">0</p>
+                <p class="truncate font-ui text-[8.5px] font-medium text-[#64748b]">Department Tree/Bag Count</p>
+              </div>
+
+              <!-- Card 3: Weight -->
+              <div class="flex flex-col justify-between gap-[6px] rounded-[10px] border border-[#e2e8f0] bg-white p-[10px] sm:p-[12px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-ui text-[10px] font-semibold text-[#334155]">Weight</span>
+                  <span class="flex size-[20px] items-center justify-center rounded-full bg-[#dcfce7] text-[#16a34a]">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M2.5 8.5h2.5l1.5-3.5 2.5 6 1.5-2.5h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="font-sans text-[18px] font-bold leading-none text-[#0f172a]">32</p>
+                <p class="truncate font-ui text-[8.5px] font-medium text-[#64748b]">Department Total Weight</p>
+              </div>
+
+              <!-- Card 4: Qty -->
+              <div class="flex flex-col justify-between gap-[6px] rounded-[10px] border border-[#e2e8f0] bg-white p-[10px] sm:p-[12px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-ui text-[10px] font-semibold text-[#334155]">Qty</span>
+                  <span class="flex size-[20px] items-center justify-center rounded-full bg-[#e0f2fe] font-ui text-[10px] font-bold text-[#0284c7]">
+                    #
+                  </span>
+                </div>
+                <p class="font-sans text-[18px] font-bold leading-none text-[#0f172a]">12</p>
+                <p class="truncate font-ui text-[8.5px] font-medium text-[#64748b]">Department Total Quantity</p>
+              </div>
+            </div>
+
+            <!-- Department-wise Batch Summary Chart Card -->
+            <div class="flex flex-col gap-[14px] rounded-[12px] border border-[#e2e8f0] bg-white p-[14px] sm:p-[18px]">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-[2px]">
+                  <p class="font-sans text-[12px] font-bold text-[#0f172a] sm:text-[13px]">
+                    Department-wise Batch Summary
+                  </p>
+                  <p class="font-ui text-[9.5px] font-medium text-[#64748b]">
+                    4 Departments &middot; Click any bar to inspect details
+                  </p>
+                </div>
+                <span class="rounded-[6px] bg-[#eff6ff] px-[8px] py-[3px] font-ui text-[9.5px] font-semibold text-[#2563eb]">
+                  Batches: 3
+                </span>
+              </div>
+
+              <!-- Bar Chart Grid -->
+              <div class="relative flex flex-col pt-[4px]">
+                <div class="relative h-[168px] w-full sm:h-[210px]">
+                  <!-- Y-Axis Labels & Horizontal Gridlines (5..0) -->
+                  <div class="flex h-full flex-col justify-between">
+                    {
+                      [5, 4, 3, 2, 1, 0].map((tick) => (
+                        <div class="flex items-center gap-[10px]">
+                          <span class="w-[10px] text-right font-ui text-[9px] font-medium text-[#94a3b8]">
+                            {tick}
+                          </span>
+                          <div class="h-px flex-1 bg-[#f1f5f9]" />
+                        </div>
+                      ))
+                    }
+                  </div>
+
+                  <!-- Bars Overlay -->
+                  <div class="pointer-events-none absolute inset-y-[6px] left-[20px] right-0 grid grid-cols-4 items-end px-2 sm:px-6">
+                    <!-- Master Design: 0 -->
+                    <div class="flex flex-col items-center justify-end gap-[2px]">
+                      <span class="font-ui text-[9px] font-semibold text-[#64748b]">0</span>
+                    </div>
+                    <!-- Start Pipeline: 0 -->
+                    <div class="flex flex-col items-center justify-end gap-[2px]">
+                      <span class="font-ui text-[9px] font-semibold text-[#64748b]">0</span>
+                    </div>
+                    <!-- Mid Pipeline: 0 -->
+                    <div class="flex flex-col items-center justify-end gap-[2px]">
+                      <span class="font-ui text-[9px] font-semibold text-[#64748b]">0</span>
+                    </div>
+                    <!-- End Pipeline: 3 (60% of 5-tick height) -->
+                    <div class="flex h-full flex-col items-center justify-end gap-[3px]">
+                      <span class="font-ui text-[9px] font-semibold text-[#334155]">3</span>
+                      <div class="h-[60%] w-[36px] rounded-t-[6px] bg-[#1684fc] shadow-[0_6px_16px_rgba(22,132,252,0.28)] sm:w-[48px]" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- X-Axis Labels -->
+                <div class="mt-[8px] grid grid-cols-4 pl-[20px] text-center font-ui text-[8.5px] font-medium text-[#64748b] sm:px-6 sm:pl-[28px] sm:text-[9.5px]">
+                  <span>Master Design</span>
+                  <span>Start Pipeline</span>
+                  <span>Mid Pipeline</span>
+                  <span class="font-semibold text-[#334155]">End Pipeline</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Left Checklist Block -->
+    <!-- Middle: 8-Stage Production Pipeline -->
     <div
-      data-node-id="632:6357"
-      class="relative z-10 mt-10 flex flex-col items-start gap-[24px] xl:absolute xl:left-[44px] xl:right-[921px] xl:top-[329.5px] xl:mt-0"
+      data-mfg-pipeline
+      class="flex w-full flex-col items-center gap-[32px]"
     >
-      <h3
-        class="mfg-reveal font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]"
-        style="--reveal-delay: 120ms;"
-      >
-        From order verification to finished jewellery.
+      <h3 class="w-full text-center font-ui text-[22px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)] sm:text-[24px]">
+        See how jewellery moves through production.
       </h3>
 
-      <ul
-        data-node-id="632:6359"
-        class="flex w-full shrink-0 flex-col items-start gap-[20px]"
-      >
+      <!-- Responsive Grid (< 1280px) & Full 8-Stage Connected Flow (xl:) -->
+      <div class="grid w-full grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 xl:flex xl:items-start xl:justify-between xl:gap-0">
         {
-          checklist.map((item, idx) => (
-            <li
-              data-node-id={item.nodeId}
-              class="mfg-reveal flex w-full shrink-0 items-start gap-[12px]"
-              style={`--reveal-delay: ${190 + idx * 70}ms;`}
-            >
-              <span class="relative size-[24px] shrink-0">
-                <img
-                  src="/assets/icons/mfg-verified.svg"
-                  alt=""
-                  aria-hidden="true"
-                  class="absolute inset-0 block size-full max-w-none"
-                />
-              </span>
-              <div class="flex min-w-0 flex-1 flex-col items-start gap-[8px] font-ui leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)] xl:w-[424px] xl:flex-none">
-                <p class="w-full text-[16px] font-semibold">{item.title}</p>
-                <p class="w-full text-[14px] font-medium text-white/85">{item.description}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <!-- Responsive MacBook Mockup (< 1280px) -->
-    <div class="mfg-macbook-enter relative z-[1] my-10 w-full overflow-hidden rounded-[var(--radius-md)] xl:hidden">
-      <div class="relative aspect-[1265/756] w-full overflow-hidden">
-        <img
-          src="/assets/images/mfg-macbook.png"
-          alt="Thankam manufacturing dashboard displayed on a MacBook Pro"
-          loading="lazy"
-          class="absolute left-[-1.99%] top-[-52.84%] h-[152.84%] w-[121.76%] max-w-none"
-        />
-      </div>
-    </div>
-
-    <!-- Lower Production Pipeline, 3 Metric Cards, and CTA Banner -->
-    <div
-      data-node-id="632:6388"
-      class="relative z-10 mt-10 flex w-full flex-col items-start gap-[32px] xl:absolute xl:left-[44px] xl:top-[811px] xl:mt-0 xl:w-[1352px]"
-    >
-      <!-- 5-Stage Production Pipeline -->
-      <div
-        data-node-id="632:6389"
-        data-mfg-pipeline
-        class="flex w-full shrink-0 flex-col items-center gap-[32px]"
-      >
-        <h3 class="w-full text-center font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
-          See how jewellery moves through production.
-        </h3>
-
-        <div
-          data-node-id="632:6391"
-          class="flex w-full shrink-0 items-start"
-        >
-          <div
-            data-node-id="632:6392"
-            class="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:flex xl:flex-1 xl:items-center xl:gap-[44px]"
-          >
-            {
-              stages.map((stage) => (
-                <div
-                  data-node-id={stage.nodeId}
-                  class:list={[
-                    'mfg-stage relative flex min-w-px flex-1 flex-col items-center justify-center gap-[10px] rounded-[var(--radius-md)] px-4 py-[16px] xl:px-[65px]',
-                    `mfg-stage--${stage.index}`,
-                  ]}
-                >
-                  <div class="mfg-stage-icon relative size-[40px] shrink-0">
-                    <span aria-hidden="true" class="mfg-stage-glow pointer-events-none absolute -inset-[10px] rounded-full" />
+          stages.map((stage, idx) => (
+            <>
+              <div
+                class:list={[
+                  'mfg-stage relative flex flex-col items-center justify-center gap-[10px] xl:shrink-0',
+                  `mfg-stage--${stage.index}`,
+                ]}
+              >
+                <div class="mfg-stage-icon relative size-[40px] shrink-0">
+                  <span aria-hidden="true" class="mfg-stage-glow pointer-events-none absolute -inset-[10px] rounded-full" />
+                  {stage.type === 'cropped' ? (
                     <div class="relative size-full overflow-hidden">
                       <div class:list={['absolute -translate-x-1/2 -translate-y-1/2', stage.boxClass]}>
                         <div class="pointer-events-none absolute inset-0 overflow-hidden">
@@ -347,115 +430,124 @@ const stars: StarParticle[] = [
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <p class="mfg-stage-label whitespace-nowrap text-center font-ui text-[16px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
-                    {stage.label}
-                  </p>
+                  ) : (
+                    <img
+                      src={stage.imgSrc}
+                      alt={stage.imgAlt}
+                      loading="lazy"
+                      class="relative z-[1] size-full object-contain"
+                    />
+                  )}
                 </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
+                <p class="mfg-stage-label whitespace-nowrap text-center font-ui text-[14px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)] sm:text-[15px]">
+                  {stage.label}
+                </p>
+              </div>
 
-      <!-- 3 Dark Feature Cards with Cursor Spotlight -->
-      <div
-        data-node-id="632:6413"
-        class="grid w-full shrink-0 grid-cols-1 gap-[16px] md:grid-cols-3 xl:flex xl:h-[136px] xl:items-start"
-      >
-        {
-          metricCards.map((card) => (
-            <article
-              data-node-id={card.nodeId}
-              data-spotlight-card
-              class="mfg-spotlight-card relative flex min-h-[124px] min-w-px flex-1 flex-col items-center justify-center gap-[10px] overflow-hidden rounded-[12px] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-6 py-[16px] text-center backdrop-blur-[6px] xl:h-[136px] xl:px-[48px]"
-            >
-              <h4 class="relative z-[1] font-ui text-[24px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)]">
-                {card.title}
-              </h4>
-              <p class="relative z-[1] font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
-                {card.description}
-              </p>
-            </article>
+              {idx < stages.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  class="relative mt-[19px] hidden h-[2px] flex-1 items-center px-[6px] xl:flex"
+                >
+                  <div class="relative flex h-0 w-full items-center border-t border-dashed border-[#2982cc]/55">
+                    <span class="size-[5px] -translate-x-[2px] -translate-y-[0.5px] rounded-full bg-[#2982cc]/80" />
+                    <span class="ml-auto size-[5px] translate-x-[2px] -translate-y-[0.5px] rounded-full bg-[#2982cc]/80" />
+                    <div class="pointer-events-none absolute inset-x-0 top-[-4px] h-[8px] overflow-hidden">
+                      <span class:list={['mfg-line-signal', `mfg-line-signal--${stage.index}`]} />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
           ))
         }
       </div>
+    </div>
 
-      <!-- Bottom Demo CTA Banner -->
-      <div
-        data-node-id="632:6423"
-        class="flex w-full shrink-0 items-center justify-end xl:h-[136px]"
-      >
-        <div
-          data-node-id="632:6424"
-          class="relative flex min-w-px flex-1 flex-col items-start justify-between gap-6 overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-6 py-6 backdrop-blur-[6px] md:flex-row md:items-center xl:h-[136px] xl:px-[48px] xl:py-[16px]"
-        >
-          <!-- Ambient Blue Glow -->
-          <div
-            aria-hidden="true"
-            data-node-id="632:6425"
-            class="pointer-events-none absolute left-[-51px] top-[-105px] flex h-[192.631px] w-[197.087px] items-center justify-center"
+    <!-- Lower: 3 Left-Aligned Dark Feature Cards with Icons & Cursor Spotlight -->
+    <div class="grid w-full grid-cols-1 gap-[16px] md:grid-cols-3">
+      {
+        metricCards.map((card) => (
+          <article
+            data-spotlight-card
+            class="mfg-spotlight-card relative flex min-h-[124px] items-center gap-[16px] overflow-hidden rounded-[12px] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-[24px] py-[22px] text-left backdrop-blur-[6px] xl:min-h-[132px] xl:px-[28px]"
           >
-            <div class="flex-none" style="transform: rotate(-41.61deg);">
-              <div class="relative h-[111.387px] w-[164.668px]">
-                <div class="absolute inset-[-100.55%_-68.02%]">
-                  <img
-                    src="/assets/vectors/mfg-cta-glow.svg"
-                    alt=""
-                    class="block size-full max-w-none"
-                  />
-                </div>
+            <!-- Blue Line Icon -->
+            <span
+              aria-hidden="true"
+              class="relative z-[1] flex size-[36px] shrink-0 items-center justify-center text-[var(--color-brand-bright)]"
+            >
+              {card.id === 'transfers' && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10H20L16.5 6.5M17 14H4L7.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {card.id === 'delay' && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {card.id === 'loss' && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 8V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="12" cy="15.8" r="1" fill="currentColor" />
+                </svg>
+              )}
+            </span>
+
+            <div class="relative z-[1] flex min-w-0 flex-1 flex-col items-start gap-[6px]">
+              <h4 class="font-ui text-[22px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)] xl:text-[24px]">
+                {card.title}
+              </h4>
+              <p class="font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Bottom Demo CTA Banner -->
+    <div class="flex w-full items-center justify-end">
+      <div class="relative flex min-w-px flex-1 flex-col items-start justify-between gap-6 overflow-hidden rounded-[var(--radius-md)] border border-solid border-white/10 bg-[var(--color-surface-dark-card)] px-6 py-6 backdrop-blur-[6px] md:flex-row md:items-center xl:h-[136px] xl:px-[48px] xl:py-[16px]">
+        <!-- Ambient Blue Glow -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute left-[-51px] top-[-105px] flex h-[192.631px] w-[197.087px] items-center justify-center"
+        >
+          <div class="flex-none" style="transform: rotate(-41.61deg);">
+            <div class="relative h-[111.387px] w-[164.668px]">
+              <div class="absolute inset-[-100.55%_-68.02%]">
+                <img
+                  src="/assets/vectors/mfg-cta-glow.svg"
+                  alt=""
+                  class="block size-full max-w-none"
+                />
               </div>
             </div>
           </div>
-
-          <div
-            data-node-id="632:6426"
-            class="relative z-10 flex shrink-0 flex-col items-start gap-[10px]"
-          >
-            <h4 class="font-ui text-[20px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)] sm:text-[24px]">
-              See Thankam with your manufacturing workflow.
-            </h4>
-            <p class="font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
-              Discuss your production process with our team.
-            </p>
-          </div>
-
-          <a
-            href="#request-demo"
-            data-node-id="632:6429"
-            class="mfg-demo-cta btn-press relative z-10 flex h-[var(--button-height)] w-full shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-bg-brand)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] whitespace-nowrap md:w-[260px] xl:w-[399px]"
-          >
-            Book a Demo
-          </a>
         </div>
+
+        <div class="relative z-10 flex shrink-0 flex-col items-start gap-[10px]">
+          <h4 class="font-ui text-[20px] font-semibold leading-normal tracking-[-0.02em] text-[var(--color-brand-bright)] sm:text-[24px]">
+            See Thankam with your manufacturing workflow.
+          </h4>
+          <p class="font-ui text-[14px] font-medium leading-normal tracking-[-0.02em] text-[var(--color-neutral-white)]">
+            Discuss your production process with our team.
+          </p>
+        </div>
+
+        <a
+          href="mailto:contact@nexteons.com?subject=Thankam%20%E2%80%93%20Business%20Enquiry"
+          class="mfg-demo-cta btn-press relative z-10 flex h-[var(--button-height)] w-full shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-bg-brand)] p-[10px] font-sans text-[length:var(--text-md-size)] font-bold leading-[var(--text-md-line-height)] tracking-[var(--text-md-tracking)] text-[var(--color-neutral-white)] whitespace-nowrap md:w-[260px] xl:w-[320px]"
+        >
+          Book a demo
+        </a>
       </div>
     </div>
-
-    <!-- Desktop Exact Dotted Connectors + Travelling Blue Signal -->
-    {
-      stageLineLefts.map((line) => (
-        <div
-          aria-hidden="true"
-          data-node-id={line.nodeId}
-          class:list={[
-            'pointer-events-none absolute top-[917.5px] z-10 hidden h-0 w-[216px] xl:block',
-            line.left,
-          ]}
-        >
-          <div class="absolute inset-[-2.67px_-1.23%_-2.67px_0]">
-            <img
-              src="/assets/vectors/mfg-stage-line.svg"
-              alt=""
-              class="block size-full max-w-none"
-            />
-          </div>
-          <div class="absolute inset-x-0 top-[-4px] h-[8px] overflow-hidden">
-            <span class:list={['mfg-line-signal', `mfg-line-signal--${line.index}`]} />
-          </div>
-        </div>
-      ))
-    }
   </div>
 </section>
 
@@ -551,7 +643,7 @@ const stars: StarParticle[] = [
   }
 
   /* ========================================================================
-     2. Staggered Content & MacBook Reveal + Scroll Parallax
+     2. Staggered Content & Device Reveal + Scroll Parallax
      ======================================================================== */
   @keyframes mfg-reveal-up {
     from {
@@ -593,7 +685,7 @@ const stars: StarParticle[] = [
   }
 
   /* ========================================================================
-     3. Production Pipeline (4s active sequence + 3s pause = 7s cycle)
+     3. 8-Stage Production Pipeline (~4.5s wave + 3s pause = 7.5s cycle)
      ======================================================================== */
   .mfg-stage-icon {
     transform-origin: center;
@@ -603,18 +695,18 @@ const stars: StarParticle[] = [
     opacity: 0;
     background: radial-gradient(
       circle,
-      rgba(41, 130, 204, 0.52) 0%,
-      rgba(23, 109, 181, 0.16) 55%,
+      rgba(41, 130, 204, 0.55) 0%,
+      rgba(23, 109, 181, 0.18) 55%,
       rgba(23, 109, 181, 0) 75%
     );
   }
 
   .mfg-line-signal {
     position: absolute;
-    left: -52px;
+    left: -38px;
     top: 3px;
     height: 2px;
-    width: 52px;
+    width: 38px;
     border-radius: 9999px;
     opacity: 0;
     background: linear-gradient(
@@ -626,106 +718,62 @@ const stars: StarParticle[] = [
     box-shadow: 0 0 10px rgba(41, 130, 204, 0.85);
   }
 
-  /* Stage pulse keyframes mapped onto shared 7s cycle */
-  @keyframes mfg-stage-pulse-1 {
-    0%, 100% { transform: scale(1); }
-    4% { transform: scale(1.09); }
-    11% { transform: scale(1); }
-  }
-  @keyframes mfg-stage-glow-1 {
-    0%, 100% { opacity: 0; }
-    4% { opacity: 0.95; }
-    12% { opacity: 0; }
-  }
+  @keyframes mfg-stage-pulse-1 { 0%, 100% { transform: scale(1); } 3% { transform: scale(1.1); } 8% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-1  { 0%, 100% { opacity: 0; } 3% { opacity: 0.95; } 9% { opacity: 0; } }
 
-  @keyframes mfg-stage-pulse-2 {
-    0%, 12%, 100% { transform: scale(1); }
-    16% { transform: scale(1.09); }
-    23% { transform: scale(1); }
-  }
-  @keyframes mfg-stage-glow-2 {
-    0%, 12%, 100% { opacity: 0; }
-    16% { opacity: 0.95; }
-    24% { opacity: 0; }
-  }
+  @keyframes mfg-stage-pulse-2 { 0%, 7%, 100% { transform: scale(1); } 10% { transform: scale(1.1); } 15% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-2  { 0%, 7%, 100% { opacity: 0; } 10% { opacity: 0.95; } 16% { opacity: 0; } }
 
-  @keyframes mfg-stage-pulse-3 {
-    0%, 24%, 100% { transform: scale(1); }
-    28% { transform: scale(1.09); }
-    35% { transform: scale(1); }
-  }
-  @keyframes mfg-stage-glow-3 {
-    0%, 24%, 100% { opacity: 0; }
-    28% { opacity: 0.95; }
-    36% { opacity: 0; }
-  }
+  @keyframes mfg-stage-pulse-3 { 0%, 14%, 100% { transform: scale(1); } 17% { transform: scale(1.1); } 22% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-3  { 0%, 14%, 100% { opacity: 0; } 17% { opacity: 0.95; } 23% { opacity: 0; } }
 
-  @keyframes mfg-stage-pulse-4 {
-    0%, 36%, 100% { transform: scale(1); }
-    40% { transform: scale(1.09); }
-    47% { transform: scale(1); }
-  }
-  @keyframes mfg-stage-glow-4 {
-    0%, 36%, 100% { opacity: 0; }
-    40% { opacity: 0.95; }
-    48% { opacity: 0; }
-  }
+  @keyframes mfg-stage-pulse-4 { 0%, 21%, 100% { transform: scale(1); } 24% { transform: scale(1.1); } 29% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-4  { 0%, 21%, 100% { opacity: 0; } 24% { opacity: 0.95; } 30% { opacity: 0; } }
 
-  @keyframes mfg-stage-pulse-5 {
-    0%, 48%, 100% { transform: scale(1); }
-    52% { transform: scale(1.09); }
-    59% { transform: scale(1); }
-  }
-  @keyframes mfg-stage-glow-5 {
-    0%, 48%, 100% { opacity: 0; }
-    52% { opacity: 0.95; }
-    60% { opacity: 0; }
-  }
+  @keyframes mfg-stage-pulse-5 { 0%, 28%, 100% { transform: scale(1); } 31% { transform: scale(1.1); } 36% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-5  { 0%, 28%, 100% { opacity: 0; } 31% { opacity: 0.95; } 37% { opacity: 0; } }
 
-  /* Travelling signals across the 4 dotted lines (216px + 52px = 268px) */
-  @keyframes mfg-signal-1 {
-    0%, 4%, 100% { opacity: 0; transform: translateX(0); }
-    6% { opacity: 1; }
-    14% { opacity: 1; transform: translateX(268px); }
-    16% { opacity: 0; transform: translateX(268px); }
-  }
+  @keyframes mfg-stage-pulse-6 { 0%, 35%, 100% { transform: scale(1); } 38% { transform: scale(1.1); } 43% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-6  { 0%, 35%, 100% { opacity: 0; } 38% { opacity: 0.95; } 44% { opacity: 0; } }
 
-  @keyframes mfg-signal-2 {
-    0%, 16%, 100% { opacity: 0; transform: translateX(0); }
-    18% { opacity: 1; }
-    26% { opacity: 1; transform: translateX(268px); }
-    28% { opacity: 0; transform: translateX(268px); }
-  }
+  @keyframes mfg-stage-pulse-7 { 0%, 42%, 100% { transform: scale(1); } 45% { transform: scale(1.1); } 50% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-7  { 0%, 42%, 100% { opacity: 0; } 45% { opacity: 0.95; } 51% { opacity: 0; } }
 
-  @keyframes mfg-signal-3 {
-    0%, 28%, 100% { opacity: 0; transform: translateX(0); }
-    30% { opacity: 1; }
-    38% { opacity: 1; transform: translateX(268px); }
-    40% { opacity: 0; transform: translateX(268px); }
-  }
+  @keyframes mfg-stage-pulse-8 { 0%, 49%, 100% { transform: scale(1); } 52% { transform: scale(1.1); } 58% { transform: scale(1); } }
+  @keyframes mfg-stage-glow-8  { 0%, 49%, 100% { opacity: 0; } 52% { opacity: 0.95; } 59% { opacity: 0; } }
 
-  @keyframes mfg-signal-4 {
-    0%, 40%, 100% { opacity: 0; transform: translateX(0); }
-    42% { opacity: 1; }
-    50% { opacity: 1; transform: translateX(268px); }
-    52% { opacity: 0; transform: translateX(268px); }
-  }
+  @keyframes mfg-signal-1 { 0%, 3%, 100% { opacity: 0; transform: translateX(0); } 4.5% { opacity: 1; } 9.5% { opacity: 1; transform: translateX(160px); } 11% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-2 { 0%, 10%, 100% { opacity: 0; transform: translateX(0); } 11.5% { opacity: 1; } 16.5% { opacity: 1; transform: translateX(160px); } 18% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-3 { 0%, 17%, 100% { opacity: 0; transform: translateX(0); } 18.5% { opacity: 1; } 23.5% { opacity: 1; transform: translateX(160px); } 25% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-4 { 0%, 24%, 100% { opacity: 0; transform: translateX(0); } 25.5% { opacity: 1; } 30.5% { opacity: 1; transform: translateX(160px); } 32% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-5 { 0%, 31%, 100% { opacity: 0; transform: translateX(0); } 32.5% { opacity: 1; } 37.5% { opacity: 1; transform: translateX(160px); } 39% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-6 { 0%, 38%, 100% { opacity: 0; transform: translateX(0); } 39.5% { opacity: 1; } 44.5% { opacity: 1; transform: translateX(160px); } 46% { opacity: 0; transform: translateX(160px); } }
+  @keyframes mfg-signal-7 { 0%, 45%, 100% { opacity: 0; transform: translateX(0); } 46.5% { opacity: 1; } 51.5% { opacity: 1; transform: translateX(160px); } 53% { opacity: 0; transform: translateX(160px); } }
 
-  .mfg-stage--1 .mfg-stage-icon { animation: mfg-stage-pulse-1 7s var(--ease-out) infinite paused; }
-  .mfg-stage--1 .mfg-stage-glow { animation: mfg-stage-glow-1 7s ease-out infinite paused; }
-  .mfg-stage--2 .mfg-stage-icon { animation: mfg-stage-pulse-2 7s var(--ease-out) infinite paused; }
-  .mfg-stage--2 .mfg-stage-glow { animation: mfg-stage-glow-2 7s ease-out infinite paused; }
-  .mfg-stage--3 .mfg-stage-icon { animation: mfg-stage-pulse-3 7s var(--ease-out) infinite paused; }
-  .mfg-stage--3 .mfg-stage-glow { animation: mfg-stage-glow-3 7s ease-out infinite paused; }
-  .mfg-stage--4 .mfg-stage-icon { animation: mfg-stage-pulse-4 7s var(--ease-out) infinite paused; }
-  .mfg-stage--4 .mfg-stage-glow { animation: mfg-stage-glow-4 7s ease-out infinite paused; }
-  .mfg-stage--5 .mfg-stage-icon { animation: mfg-stage-pulse-5 7s var(--ease-out) infinite paused; }
-  .mfg-stage--5 .mfg-stage-glow { animation: mfg-stage-glow-5 7s ease-out infinite paused; }
+  .mfg-stage--1 .mfg-stage-icon { animation: mfg-stage-pulse-1 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--1 .mfg-stage-glow { animation: mfg-stage-glow-1 7.5s ease-out infinite paused; }
+  .mfg-stage--2 .mfg-stage-icon { animation: mfg-stage-pulse-2 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--2 .mfg-stage-glow { animation: mfg-stage-glow-2 7.5s ease-out infinite paused; }
+  .mfg-stage--3 .mfg-stage-icon { animation: mfg-stage-pulse-3 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--3 .mfg-stage-glow { animation: mfg-stage-glow-3 7.5s ease-out infinite paused; }
+  .mfg-stage--4 .mfg-stage-icon { animation: mfg-stage-pulse-4 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--4 .mfg-stage-glow { animation: mfg-stage-glow-4 7.5s ease-out infinite paused; }
+  .mfg-stage--5 .mfg-stage-icon { animation: mfg-stage-pulse-5 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--5 .mfg-stage-glow { animation: mfg-stage-glow-5 7.5s ease-out infinite paused; }
+  .mfg-stage--6 .mfg-stage-icon { animation: mfg-stage-pulse-6 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--6 .mfg-stage-glow { animation: mfg-stage-glow-6 7.5s ease-out infinite paused; }
+  .mfg-stage--7 .mfg-stage-icon { animation: mfg-stage-pulse-7 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--7 .mfg-stage-glow { animation: mfg-stage-glow-7 7.5s ease-out infinite paused; }
+  .mfg-stage--8 .mfg-stage-icon { animation: mfg-stage-pulse-8 7.5s var(--ease-out) infinite paused; }
+  .mfg-stage--8 .mfg-stage-glow { animation: mfg-stage-glow-8 7.5s ease-out infinite paused; }
 
-  .mfg-line-signal--1 { animation: mfg-signal-1 7s linear infinite paused; }
-  .mfg-line-signal--2 { animation: mfg-signal-2 7s linear infinite paused; }
-  .mfg-line-signal--3 { animation: mfg-signal-3 7s linear infinite paused; }
-  .mfg-line-signal--4 { animation: mfg-signal-4 7s linear infinite paused; }
+  .mfg-line-signal--1 { animation: mfg-signal-1 7.5s linear infinite paused; }
+  .mfg-line-signal--2 { animation: mfg-signal-2 7.5s linear infinite paused; }
+  .mfg-line-signal--3 { animation: mfg-signal-3 7.5s linear infinite paused; }
+  .mfg-line-signal--4 { animation: mfg-signal-4 7.5s linear infinite paused; }
+  .mfg-line-signal--5 { animation: mfg-signal-5 7.5s linear infinite paused; }
+  .mfg-line-signal--6 { animation: mfg-signal-6 7.5s linear infinite paused; }
+  .mfg-line-signal--7 { animation: mfg-signal-7 7.5s linear infinite paused; }
 
   .mfg-section[data-pipeline-active='true'] .mfg-stage-icon,
   .mfg-section[data-pipeline-active='true'] .mfg-stage-glow,
@@ -859,7 +907,7 @@ const stars: StarParticle[] = [
       );
       sectionObserver.observe(section);
 
-      // Run 7s pipeline cycle only while workflow is visible
+      // Run 7.5s pipeline cycle only while workflow is visible
       if (pipelineEl) {
         const pipelineObserver = new IntersectionObserver(
           (entries) => {
@@ -872,7 +920,7 @@ const stars: StarParticle[] = [
         pipelineObserver.observe(pipelineEl);
       }
 
-      // Clamped subtle MacBook scroll depth (±10px) on desktop while onscreen
+      // Clamped subtle device scroll depth (±10px) on desktop while onscreen
       if (parallaxEl) {
         let rafPending = false;
         const updateParallax = () => {
